@@ -1,5 +1,5 @@
 #!/bin/bash
-set -oue pipefail
+set -oue
 
 # https://github.com/FlyinPancake/1password-flatpak-browser-integration
 

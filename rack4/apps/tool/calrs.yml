@@ -1,3 +1,14 @@
+# why is oidc not configurable with env vars, but smtp is?
+# WHY IS THE CALRS CLI NOT INCLUDED IN THE IMAGE!?!?!?!?!? I DO NOT WANT TO DOWNLOAD YOUR STUPID THING TO USE YOUR OTHER
+# DUMB THING!!!
+# I used the stupid UI instead
+# docker compose exec -it calrs "calrs config oidc \
+# --issuer-url ${OIDC} \
+# --client-id ${CALRS_OIDC_CLIENT} \
+# --client-secret ${CALRS_OIDC_SECRET} \
+# --enabled true \
+# --auto-register true"
+
 # sudo chown -R 1000:1000 $DATA/calrs
 ---
 services:
@@ -7,10 +18,17 @@ services:
     container_name: calrs
     restart: unless-stopped
     user: 1000:1000
-    volumes:
-      - $DATA/calrs/data:/var/lib/calrs
     environment:
       CALRS_BASE_URL: https://calrs.chenn.dev
+      CALRS_SMTP_HOST: ${SMTP_HOST}
+      CALRS_SMTP_PORT: ${SMTP_PORT}
+      CALRS_SMTP_TLS_MODE: tls
+      CALRS_SMTP_USERNAME: ${SMTP_USER}
+      CALRS_SMTP_PASSWORD: ${SMTP_PASS}
+      CALRS_SMTP_FROM_EMAIL: ${SMTP_USER}
+      CALRS_SMTP_FROM_NAME: Chris Henn's Calrs
+    volumes:
+      - $DATA/calrs/data:/var/lib/calrs
     networks: [newt]
     labels:
       homepage.group: General Tools
@@ -24,4 +42,3 @@ services:
       pangolin.public-resources.calrs.mode: http
       pangolin.public-resources.calrs.targets[0].method: http
       pangolin.public-resources.calrs.targets[0].port: 3000
-      pangolin.public-resources.calrs.policy: member

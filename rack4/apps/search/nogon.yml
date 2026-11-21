@@ -1,0 +1,33 @@
+# sudo chown -R 65532:65532 $DATA/nogon
+---
+services:
+  nogon:
+    profiles: [nogon]
+    image: ghcr.io/asciimoo/hister:latest
+    container_name: nogon
+    restart: unless-stopped
+    init: true
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp:noexec,nosuid,size=64m
+    environment:
+      HISTER__SERVER__ADDRESS: 0.0.0.0:4433
+      HISTER__SERVER__BASE_URL: https://nogon.chenn.dev
+    volumes:
+      - $DATA/nogon/data:/hister/data
+    networks: [newt]
+    labels:
+      homepage.group: Search
+      homepage.name: Nogon
+      homepage.icon: https://icons.chenn.dev/nogon.svg
+      homepage.href: https://nogon.chenn.dev
+      homepage.description: Search and Archive
+
+      pangolin.public-resources.nogon.name: nogon
+      pangolin.public-resources.nogon.full-domain: nogon.chenn.dev
+      pangolin.public-resources.nogon.mode: http
+      pangolin.public-resources.nogon.targets[0].method: http
+      pangolin.public-resources.nogon.targets[0].port: 4433
+      pangolin.public-resources.nogon.policy: member

@@ -25,7 +25,6 @@ services:
     volumes:
       - $DATA/technitium/config:/etc/dns
       - $DATA/technitium/logs:/var/log/technitium/dns
-
     healthcheck:
       test: dig +short +norecurse +retry=0 @127.0.0.1 localhost
       interval: 30s

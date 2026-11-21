@@ -15,7 +15,7 @@ function deprecated_rpm_install {
 function deprecated_nfs_client {
 	# replaced with mise bootstrap
 	sudo mkdir -p /etc/fstab.d
-	sudo mkdir -p /var/mnt/h /var/mnt/k /var/mnt/f /var/mnt/q /var/mnt/r
+	sudo mkdir -p /var/mnt/h /var/mnt/k /var/mnt/f /var/mnt/r
 
 	opt="auto,nofail,soft,intr,x-systemd.automount,x-systemd.mount-timeout=1s,timeo=10,retrans=3,_netdev,x-systemd.after=network-online.target,defaults,proto=rdma,async,noatime,nodiratime"
 	sudo tee -a /etc/fstab.d/nfs >/dev/null <<-END
@@ -31,7 +31,7 @@ function deprecated_nfs_client {
 function deprecated_nfs_client_2 {
 	# replaced with mise bootstrap
 	# mounting to /mnt/* works, but displays as /var/mnt/* in dolphin, and shows up twice
-	sudo mkdir -p /var/mnt/h /var/mnt/k /var/mnt/f /var/mnt/q /var/mnt/r
+	sudo mkdir -p /var/mnt/h /var/mnt/k /var/mnt/f /var/mnt/r
 	opt="auto,nofail,soft,intr,x-systemd.automount,x-systemd.mount-timeout=1s,timeo=10,retrans=3,_netdev,x-systemd.after=network-online.target,defaults,proto=rdma,async,noatime,nodiratime"
 	sudo tee -a /etc/fstab >/dev/null <<-END
 		192.168.1.142:/var/mnt/f /var/mnt/f nfs $opt 0 0

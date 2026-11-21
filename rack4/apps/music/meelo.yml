@@ -1,6 +1,9 @@
-# needs some TLC
-# I'm having trouble getting album art to extract correctly
-# Can't get playback to work on linux desktop
+# VERY CRUNCHY
+# server metadata scan is very slow
+# android app doesn't add auth headers
+# I'm having trouble getting album art to, either extract or possibly display correctly? Album art past 'K' is blurry
+# and album art is missing completely from android app. android playback does work.
+# Playback works from zen
 ---
 configs:
   meelo:
@@ -17,11 +20,6 @@ configs:
       	},
       	"providers": {
       		"musicbrainz": {},
-      		"allmusic": {},
-            "metacritic": {},
-            "wikipedia": {},
-      		"discogs": {"apiKey": "${DISCOGS_PAT}"},
-            "lrclib": {}
       	},
       	"compilations": {
       		"useID3CompTag": true,
@@ -29,34 +27,43 @@ configs:
       			"Various Artists"
       		]
       	},
-      	"useEmbeddedThumbnails": false
+      	"useEmbeddedThumbnails": true
       }
   meelo_nginx:
     content: |
+      resolver 127.0.0.11 valid=10s ipv6=off;
       server {
-        listen 80;
-        server_name meelo.chenn.dev;
+        listen 80 default_server;
+        access_log off;
+        server_name _;
 
         location = /api {
           return 302 /api/;
         }
         location /api/ {
-          proxy_pass http://meelo_server:4000/;
+      	  set $$meelo_server http://meelo_server:4000;
+          rewrite ^/api(/.*)$$ $$1 break;
+          proxy_pass $$meelo_server;
         }
         location = /scanner {
           return 302 /scanner/;
         }
         location /scanner/ {
-          proxy_pass http://meelo_scanner:8133/;
+          set $$meelo_scanner http://meelo_scanner:8133;
+          rewrite ^/scanner(/.*)$$ $$1 break;
+          proxy_pass $$meelo_scanner;
         }
         location = /matcher {
           return 302 /matcher/;
         }
         location /matcher/ {
-          proxy_pass http://meelo_matcher:6789/;
+      	  set $$meelo_matcher http://meelo_matcher:6789;
+          rewrite ^/matcher(/.*)$$ $$1 break;
+          proxy_pass $$meelo_matcher;
         }
         location / {
-          proxy_pass http://meelo:3000;
+          set $$meelo_front http://meelo:3000;
+          proxy_pass $$meelo_front;
         }
       }
 
@@ -72,7 +79,6 @@ x-meelo_env: &meelo_env
   RABBITMQ_URL: amqp://meelo:meelo@meelo_mq:5672
   DATABASE_URL: postgresql://meelo:meelo@meelo_db:5432/meelo?schema=public
   API_URL: http://meelo_server:4000
-
   PUBLIC_SERVER_URL: https://meelo.chenn.dev/api
   SSR_SERVER_URL: http://meelo_server:4000
   PUBLIC_SCANNER_URL: https://meelo.chenn.dev/scanner
@@ -189,8 +195,7 @@ services:
         target: /config/settings.json
 
   meelo_transcoder:
-    # later versions are not reachable from meelo_server
-    image: ghcr.io/zoriya/kyoo_transcoder:4.7
+    image: ghcr.io/zoriya/kyoo_transcoder:latest
     container_name: meelo_transcoder
     <<: *meelo_common
     deploy:
@@ -233,7 +238,7 @@ services:
       retries: 20
 
   meelo_mq:
-    image: rabbitmq:4.3-alpine
+    image: rabbitmq:4-alpine
     container_name: meelo_mq
     <<: *meelo_common
     volumes:

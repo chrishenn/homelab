@@ -1,5 +1,4 @@
 # keeps crashing with "config file /config.yaml does not exist" after some time - why!?
-
 # sudo chown -R 1000:1000 $DATA/files
 ---
 configs:
@@ -14,6 +13,7 @@ configs:
         externalUrl: https://files.chenn.dev
         internalUrl: http://files:80
         trustProxyHeaders: true
+        trustedProxies: ["${NEWT_SUBNET}"]
         disableWebDAV: true
 
       server:
@@ -64,10 +64,10 @@ configs:
                 download: true
 
       auth:
-        adminUsername: chris
         methods:
           password:
             enabled: false
+            adminUsername: chris
           oidc:
             enabled: true
             issuerUrl: https://pocketid.chenn.dev
@@ -109,10 +109,10 @@ services:
       FILEBROWSER_OIDC_CLIENT_SECRET: ${FILES_OIDC_SECRET}
     volumes:
       - $DATA/files/data:/home/filebrowser/data
-      - /mnt/f:/mnt/f
-      - /mnt/h:/mnt/h
-      - /mnt/k:/mnt/k
-      - /mnt/r:/mnt/r
+      - /var/mnt/f:/mnt/f
+      - /var/mnt/h:/mnt/h
+      - /var/mnt/k:/mnt/k
+      - /var/mnt/r:/mnt/r
     networks: [newt]
     labels:
       homepage.group: File Servers

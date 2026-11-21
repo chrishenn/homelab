@@ -30,3 +30,13 @@ pixi exec mise use "cargo:https://github.com/jdx/fnox@branch:main"
 # also works
 "cargo:https://github.com/jdx/fnox" = { version = "branch:main"}
 ```
+
+---
+
+sync global secrets to age provider for global fnox file
+
+```bash
+fnox sync --provider age -c ~/Projects/bootstrap/home/.config/fnox/config.toml -f
+fnox sync -P rack4_newt --provider age -c ~/Projects/bootstrap/home/.config/fnox/config.toml --no-defaults -f
+fnox sync -P vps0 --provider age -c ~/Projects/bootstrap/home/.config/fnox/config.toml --no-defaults -f
+```

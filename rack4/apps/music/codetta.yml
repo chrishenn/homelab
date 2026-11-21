@@ -1,0 +1,29 @@
+---
+services:
+  codetta:
+    profiles: [codetta]
+    image: ghcr.io/gavndev/codetta:latest
+    container_name: codetta
+    restart: unless-stopped
+    tmpfs: [/tmp]
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      CODETTA_MUSICBRAINZ: on
+      CODETTA_ALLOW_PUBLIC_SETUP: on
+    volumes:
+      - $MEDIA/Music:/music
+    networks: [newt]
+    labels:
+      homepage.group: Music
+      homepage.name: Codetta
+      homepage.icon: https://icons.chenn.dev/codetta.svg
+      homepage.href: https://codetta.chenn.dev
+      homepage.description: Music Manager
+
+      pangolin.public-resources.codetta.name: codetta
+      pangolin.public-resources.codetta.full-domain: codetta.chenn.dev
+      pangolin.public-resources.codetta.mode: http
+      pangolin.public-resources.codetta.targets[0].method: http
+      pangolin.public-resources.codetta.targets[0].port: 8111
+      pangolin.public-resources.codetta.policy: member

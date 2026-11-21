@@ -17,7 +17,6 @@ include:
   #  - apps/backup/repliqate.yml
 
   - apps/book/audiobookshelf.yml
-  - apps/book/bookorbit.yml
   - apps/book/calibre.yml
   - apps/book/grimmory.yml
   - apps/book/kavita.yml
@@ -65,7 +64,6 @@ include:
   - apps/dev_project/planka.yml
   - apps/dev_project/tududi.yml
   - apps/dev_project/vikunja.yml
-  - apps/dev_project/wikigo.yml
   - apps/dev_project/wikijs.yml
   - apps/dev_project/send.yml
   - apps/dev_project/flowplan.yml
@@ -85,7 +83,6 @@ include:
   #  - apps/discord/vocechat.yml
 
   - apps/doc_server/docmost.yml
-  - apps/doc_server/files.yml
   - apps/doc_server/hoodik.yml
   - apps/doc_server/oxicloud.yml
   - apps/doc_server/paperless.yml
@@ -95,6 +92,9 @@ include:
   - apps/doc_server/zipline.yml
   - apps/doc_server/guardou.yml
   - apps/doc_server/eigenshare.yml
+  - apps/doc_server/stash.yml
+  - apps/doc_server/eden.yml
+  - apps/doc_server/files.yml
 
   - apps/download/qbit.yml
   - apps/download/qbit_novpn.yml
@@ -137,7 +137,7 @@ include:
   - apps/media/ties.yml
   - apps/media/ytp.yml
   - apps/media/orcah.yml
-  - apps/media/hister.yml
+  - apps/media/flyprint.yml
 
   - apps/monitor/arcane.yml
   - apps/monitor/beszel.yml
@@ -159,10 +159,11 @@ include:
   - apps/music/dneedle.yml
   - apps/music/lidarr.yml
   - apps/music/mdrm.yml
-  #  - apps/music/meelo.yml
+  - apps/music/meelo.yml
   - apps/music/navidrome.yml
   - apps/music/tocata.yml
   - apps/music/juuz.yml
+  - apps/music/codetta.yml
 
   - apps/notify/apprise.yml
   - apps/notify/gotify.yml
@@ -184,10 +185,11 @@ include:
   - apps/registry/mirrors.yml
   - apps/registry/zot.yml
   #  - apps/registry/gitlab.yml
-  #  - apps/registry/onedev.yml
+  - apps/registry/onedev.yml
 
   - apps/search/omnisearch.yml
   - apps/search/searx.yml
+  - apps/search/nogon.yml
 
   - apps/tool/airtrail.yml
   - apps/tool/dumb.yml
