@@ -1,0 +1,41 @@
+# NFS Fedora
+
+## server (fedora)
+
+all packages/kernels for nfs over rdma server are included ootb, but the server does not autostart on boot
+
+```bash
+sudo systemctl enable --now nfs-server
+```
+
+## client (fedora)
+
+all packages/kernels for nfs over rdma client are included ootb
+
+## problem (fedora)
+
+```bash
+systemctl status nfs-server
+# Dependency failed for nfs-server.service - NFS server and services
+sudo journalctl -xe
+sudo journalctl -xeu nfs-server
+
+# /var/mnt/f ntfs dirty flag set and -force not specified
+sudo ntfsfix -d /dev/sda1
+sudo mount -a
+lsblk
+sudo systemctl restart nfs-server
+```
+
+## selinux (fedora)
+
+Out of the box, fedora-ublue allows relevant nfs ports. But just in case:
+
+```bash
+sudo semanage port -l | grep nfs_port_t
+nfs_port_t                     tcp      2049, 20048-20049
+nfs_port_t                     udp      2049, 20048-20049
+
+sudo semanage port -a -t nfs_port_t -p tcp 2049
+sudo semanage port -a -t nfs_port_t -p tcp 2049
+```
