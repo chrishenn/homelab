@@ -44,11 +44,6 @@ echo 'rpcrdma' | sudo tee /etc/modules-load.d/rdma.conf
 echo 'rdma 20049' | sudo tee /proc/fs/nfsd/portlist
 sudo modprobe rpcrdma svcrdma xprtrdma
 
-# mount manual
-nfs_opt="auto,nofail,soft,intr,x-systemd.automount,x-systemd.mount-timeout=1s,timeo=10,retrans=3,_netdev,x-systemd.after=network-online.target,defaults,proto=rdma,async,noatime,nodiratime"
-sudo mkdir -p /mnt/tmp
-sudo mount -t nfs 192.168.1.142:/tmp /mnt/tmp -o "$nfs_opt" -vvvv
-
 # mount fstab
 sudo nano /etc/fstab
 192.168.1.142:/tmp /mnt/tmp nfs defaults,proto=rdma,async,noatime,nodiratime 0 0

@@ -31,8 +31,31 @@ systemctl status nfs-kernel-server
 # to find kernel threads running nfs, do
 sudo cat /proc/fs/nfsd/threads
 sudo cat /proc/fs/nfsd/versions
-ps axf | grep nfsd
+
+# show rpc services on server. The version under column 'vers' should be the nfs version of the svc (?)
+rpcinfo -p 192.168.1.142
+
+# these services must be running on nfs server
 ps axf | grep lockd
+ps axf | grep nfsd
+ps axf | grep rpcbind
+ps axf | grep rpc.mountd
+ps axf | grep rpc.nfsd
+ps axf | grep rpc.rquotad
+ps axf | grep rpc.idmapd
+ps axf | grep rpc.statd
+ps axf | grep gssproxy
+ps axf | grep nfsdcld
+
+systemctl status rpcbind
+systemctl status nfs-server
+systemctl status nfs-mountd
+
+# client kernel modules
+lsmod | grep nfsd
+
+# to show advertised mounts findable from the client
+showmount -e 192.168.1.142
 
 # server client bw test (switch observe: packets with DSCP 26)
 ib_write_bw -d $dev -F
@@ -42,10 +65,26 @@ ib_write_bw -d mlx5_1 -F --report_gbits -a <serverip>
 rping -s -a 10.13.150.2 -v -d
 rping -c -a 10.13.150.2 -C 10 -v -d
 
+# mount tmp
+sudo mkdir -p /mnt/tmp
+sudo mount -t nfs 192.168.1.142:/tmp /mnt/tmp -o "$opt" -vvvv
+
 # mount options
 sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o "proto=rdma" -vvvv
 sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o "proto=tcp" -vvvv
 sudo mount -t nfs -o vers=4.2,proto=tcp 192.168.1.142:/var/mnt/h /var/mnt/h
+
+opt="auto,nofail,soft,x-systemd.automount,x-systemd.mount-timeout=1s,timeo=10,retrans=3,_netdev,x-systemd.after=network-online.target,defaults,proto=rdma,async,noatime,nodiratime"
+
+opt="proto=rdma,auto,soft,timeo=20,retrans=1,_netdev,defaults,async,noatime,nodiratime"
+
+sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=tcp,vers=3 -vvvv 
+sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=tcp,vers=4 -vvvv
+
+sudo umount /var/mnt/h
+
+# default server options
+async,wdelay,hide,no_subtree_check,rw,secure,root_squash,no_all_squash
 
 # network test connection
 nc -vz -w 5 192.168.1.142 2049
@@ -53,6 +92,15 @@ nc -vz -w 5 192.168.1.142 2049
 
 # confirm server is listening on 2049
 ss -ltn 'sport = :2049'
+
+# run a packet cap while trying to mount
+sudo rm /tmp/nfs.pcap
+sudo tcpdump -s0 -i enp15s0np0 host 192.168.1.142 -w /tmp/nfs.pcap
+sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -vvvv -o proto=tcp,vers=4
+sudo pkill tcpdump
+
+# see nfs stats
+nfsstat
 ```
 
 ---

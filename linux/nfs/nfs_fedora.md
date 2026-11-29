@@ -5,6 +5,10 @@
 all packages/kernels for nfs over rdma server are included ootb, but the server does not autostart on boot
 
 ```bash
+sudo nano /etc/nfs.conf
+# rdma=on
+# rdma-port=20049
+
 sudo systemctl enable --now nfs-server
 ```
 
