@@ -214,7 +214,9 @@ sudo modprobe rpcrdma svcrdma xprtrdma
 nfs_opt="auto,nofail,soft,intr,x-systemd.automount,x-systemd.mount-timeout=1s,timeo=10,retrans=3,_netdev,x-systemd.after=network-online.target,defaults,proto=rdma,async,noatime,nodiratime"
 sudo mkdir -p /mnt/tmp
 sudo mount -t nfs 192.168.1.142:/tmp /mnt/tmp -o "$nfs_opt" -vvvv
-sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o "$nfs_opt" -vvvv
+
+opt="proto=rdma,async,noatime,nodiratime"
+sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o "$opt" -vvvv
 
 # mount fstab
 sudo nano /etc/fstab
