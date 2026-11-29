@@ -1,0 +1,24 @@
+---
+services:
+  eden:
+    profiles: [eden]
+    image: ghcr.io/stffnb/edentext
+    container_name: eden
+    environment:
+      EDENTEXT_AI_PROXY_UPSTREAM: http://ollama:11434
+      EDENTEXT_AI_MODEL: qwen3:14b
+      EDENTEXT_AI_CONTEXT_TOKENS: 32768
+    networks: [newt, ollama]
+    labels:
+      homepage.group: File Servers
+      homepage.name: eden
+      homepage.icon: https://icons.chenn.dev/eden.svg
+      homepage.href: https://eden.chenn.dev
+      homepage.description: Word Clone
+
+      pangolin.public-resources.eden.name: eden
+      pangolin.public-resources.eden.full-domain: eden.chenn.dev
+      pangolin.public-resources.eden.mode: http
+      pangolin.public-resources.eden.targets[0].method: http
+      pangolin.public-resources.eden.targets[0].port: 80
+      pangolin.public-resources.eden.policy: member

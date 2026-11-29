@@ -192,8 +192,10 @@ sudo systemctl restart nfs-kernel-server
 # shares: regular
 echo '/tmp *(rw,async,insecure,no_subtree_check,no_root_squash)' | sudo tee -a /etc/exports
 echo '/tmp 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash)' | sudo tee -a /etc/exports
-# shares: zfs
+# shares: zfs. note: exports from zfs go into /etc/exports.d/zfs.exports
 sudo zfs set sharenfs="rw=@192.168.1.0/24,async,insecure,no_subtree_check,no_root_squash" pool1
+# turn it off using zfs
+# sudo zfs set sharenfs=off pool1
 
 # reload exports
 sudo exportfs -a
@@ -208,9 +210,11 @@ echo 'rpcrdma' | sudo tee /etc/modules-load.d/rdma.conf
 echo 'rdma 20049' | sudo tee /proc/fs/nfsd/portlist
 sudo modprobe rpcrdma svcrdma xprtrdma
 
-# mount
+# mount manual
+nfs_opt="auto,nofail,soft,intr,x-systemd.automount,x-systemd.mount-timeout=1s,timeo=10,retrans=3,_netdev,x-systemd.after=network-online.target,defaults,proto=rdma,async,noatime,nodiratime"
 sudo mkdir -p /mnt/tmp
-sudo mount -t nfs 192.168.1.142:/tmp /mnt/tmp -o proto=rdma,port=20049,async,noatime,nodiratime -vvvv
+sudo mount -t nfs 192.168.1.142:/tmp /mnt/tmp -o "$nfs_opt" -vvvv
+sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o "$nfs_opt" -vvvv
 
 # mount fstab
 sudo nano /etc/fstab

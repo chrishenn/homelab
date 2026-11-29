@@ -94,6 +94,7 @@ include:
   - apps/doc_server/guardou.yml
   - apps/doc_server/eigenshare.yml
   - apps/doc_server/stash.yml
+  - apps/doc_server/eden.yml
 
   - apps/download/qbit.yml
   - apps/download/qbit_novpn.yml
@@ -163,6 +164,7 @@ include:
   - apps/music/navidrome.yml
   - apps/music/tocata.yml
   - apps/music/juuz.yml
+  - apps/music/codetta.yml
 
   - apps/notify/apprise.yml
   - apps/notify/gotify.yml
