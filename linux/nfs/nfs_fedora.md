@@ -40,6 +40,7 @@ sudo semanage port -l | grep nfs_port_t
 nfs_port_t                     tcp      2049, 20048-20049
 nfs_port_t                     udp      2049, 20048-20049
 
+# note: udp deprecated for nfs4
 sudo semanage port -a -t nfs_port_t -p tcp 2049
-sudo semanage port -a -t nfs_port_t -p tcp 2049
+sudo semanage port -a -t nfs_port_t -p udp 2049
 ```

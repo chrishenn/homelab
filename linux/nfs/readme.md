@@ -2,9 +2,13 @@
 
 ## troubleshooting
 
+https://www.simplified.guide/nfs/server-nfsv4-only-configure
+https://www.linuxdoc.org/HOWTO/NFS-HOWTO.html
+
 ```bash
 sudo ibstat
 sudo iblinkinfo
+
 sudo apt install nfstest -y
 nfstest_rdma --server 192.168.1.142
 rpc.nfsd --rdma=20049
@@ -47,14 +51,16 @@ ps axf | grep rpc.statd
 ps axf | grep gssproxy
 ps axf | grep nfsdcld
 
-systemctl status rpcbind
-systemctl status nfs-server
-systemctl status nfs-mountd
+sudo systemctl status rpcbind
+sudo systemctl status nfs-server
+sudo systemctl status nfs-mountd
+sudo systemctl status rpc-gssd
+sudo systemctl status nfs-idmapd
 
 # client kernel modules
 lsmod | grep nfsd
 
-# to show advertised mounts findable from the client
+# note: nfsv3 only. Show advertised mounts findable from the client
 showmount -e 192.168.1.142
 
 # server client bw test (switch observe: packets with DSCP 26)
@@ -70,21 +76,38 @@ sudo mkdir -p /mnt/tmp
 sudo mount -t nfs 192.168.1.142:/tmp /mnt/tmp -o "$opt" -vvvv
 
 # mount options
-sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o "proto=rdma" -vvvv
-sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o "proto=tcp" -vvvv
-sudo mount -t nfs -o vers=4.2,proto=tcp 192.168.1.142:/var/mnt/h /var/mnt/h
-
 opt="auto,nofail,soft,x-systemd.automount,x-systemd.mount-timeout=1s,timeo=10,retrans=3,_netdev,x-systemd.after=network-online.target,defaults,proto=rdma,async,noatime,nodiratime"
+opt="auto,nofail,hard,x-systemd.after=network-online.target,x-systemd.automount,x-systemd.mount-timeout=1s,timeo=10,retrans=3,_netdev,defaults,proto=rdma,async,noatime,nodiratime"
+opt="proto=rdma,auto,hard,timeo=20,retrans=1,_netdev,defaults,async,noatime,nodiratime"
 
-opt="proto=rdma,auto,soft,timeo=20,retrans=1,_netdev,defaults,async,noatime,nodiratime"
+sudo mount -v -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=tcp,vers=3
+sudo mount -v -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=tcp,vers=4
+sudo mount -v -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=rdma,vers=4
+sudo mount -v -t nfs 192.168.1.142:/var/mnt /var/mnt/tmp -o proto=rdma,vers=4
+sudo mount -v -t nfs4 192.168.1.142:/var/mnt /var/mnt/tmp -o proto=rdma
 
-sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=tcp,vers=3 -vvvv 
-sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=tcp,vers=4 -vvvv
+# for nfs4 only
+sudo systemctl mask --now rpc-statd.service rpcbind.service rpcbind.socket
+sudo systemctl daemon-reload
+sudo systemctl restart nfs-mountd nfs-server
+sudo cat /proc/fs/nfsd/versions
 
+# other
 sudo umount /var/mnt/h
+
+sudo nano /etc/nfs.conf
+sudo nano /etc/exports
+sudo systemctl daemon-reload
+sudo systemctl restart nfs-server nfs-mountd
+sudo systemctl status nfs-server nfs-mountd
+sudo exportfs -ra
+sudo exportfs -v
 
 # default server options
 async,wdelay,hide,no_subtree_check,rw,secure,root_squash,no_all_squash
+
+# server versions
+sudo cat /proc/fs/nfsd/versions
 
 # network test connection
 nc -vz -w 5 192.168.1.142 2049
@@ -101,6 +124,69 @@ sudo pkill tcpdump
 
 # see nfs stats
 nfsstat
+
+# nfs listener ports
+sudo nfsdctl listener
+# rdma:[::]:20049
+# rdma:0.0.0.0:20049
+# tcp:[::]:2049
+# tcp:0.0.0.0:2049
+
+# shows that a failed nfs4 mount is sitting in some kernel queue
+sudo nfsdctl status
+
+# I restarted the server and it showed a client connection sitting in nfs-mounts nfsctl status?
+
+# failed v4
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: sunrpc_notify_handler: cache_mask=1
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: v4root_create: path '/' flags 0x12403
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: v4root_create: path '/var' flags 0x10403
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: v4root_create: path '/var/mnt' flags 0x10403
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: cache_nl_process_ip_map: 1 pending ip_map requests
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: successful authentication for IP 192.168.1.220 as 192.168.1.0/24
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: v4.2 client attached: 0x9f27d3496b0c985a from "192.168.1.220:865"
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: nfsd_notify_handler: cache_mask=2
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: cache_nl_process_expkey: 1 pending expkey requests
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: nfsd_notify_handler: cache_mask=1
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: cache_nl_process_export: 1 pending export requests
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: cache_nl_set_reqs: SET_REQS failed: -7
+
+# sucess mount v3, then umount
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: Received NULL request from 192.168.1.220
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: Received NULL request from 192.168.1.220
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: Received MNT3(/var/mnt/h) request from 192.168.1.220
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: v4root_create: path '/' flags 0x12403
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: v4root_create: path '/var' flags 0x10403
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: v4root_create: path '/var/mnt' flags 0x10403
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: authenticated mount request from 192.168.1.220:1017 for /var/mnt/h (/var/mnt/h)
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: granted access to /var/mnt/h for 192.168.1.0/24
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: nfsd_notify_handler: cache_mask=2
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: cache_nl_process_expkey: 1 pending expkey requests
+Nov 29 15:23:36 rack4 rpc.mountd[963882]: Received NULL request from 192.168.1.220
+Nov 29 15:23:36 rack4 rpc.mountd[963882]: Received UMNT(/var/mnt/h) request from 192.168.1.220
+Nov 29 15:23:36 rack4 rpc.mountd[963882]: authenticated unmount request from 192.168.1.220:746 for /var/mnt/h (/var/mnt/h)
+```
+
+## nfsv4 only
+
+For the future, since I can't get a v4 mount to work since I updated the other day. Either the client default has changed
+to V4.2 since the update, or something has broken underneath me. Not sure why the mount command would hang indefinitely
+on a configuration problem, but I think it's fair to say that this is not well-designed software.
+
+```bash
+sudo nfsconf --set nfsd vers3 n
+sudo systemctl stop rpc-statd.service rpcbind.service rpcbind.socket
+sudo systemctl mask --now rpc-statd.service rpcbind.service rpcbind.socket
+
+sudo mkdir -p /etc/systemd/system/nfs-mountd.service.d
+sudoedit /etc/systemd/system/nfs-mountd.service.d/v4only.conf
+
+[Service]
+ExecStart=
+ExecStart=/usr/sbin/rpc.mountd --no-tcp --no-udp
+
+sudo systemctl daemon-reload
+sudo systemctl restart nfs-server
 ```
 
 ---
