@@ -2,9 +2,6 @@
 
 ## troubleshooting
 
-https://www.simplified.guide/nfs/server-nfsv4-only-configure
-https://www.linuxdoc.org/HOWTO/NFS-HOWTO.html
-
 ```bash
 sudo ibstat
 sudo iblinkinfo
@@ -25,6 +22,8 @@ rdma link
 ibv_devinfo
 # mount an nfs share, then verify the mount uses RDMA. Look for 'proto=rdma,port=20049' in the output
 nfsstat -m
+# see other nfs stats
+nfsstat --help
 
 # server service (most linux)
 systemctl status nfs-server
@@ -83,8 +82,6 @@ opt="proto=rdma,auto,hard,timeo=20,retrans=1,_netdev,defaults,async,noatime,nodi
 sudo mount -v -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=tcp,vers=3
 sudo mount -v -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=tcp,vers=4
 sudo mount -v -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -o proto=rdma,vers=4
-sudo mount -v -t nfs 192.168.1.142:/var/mnt /var/mnt/tmp -o proto=rdma,vers=4
-sudo mount -v -t nfs4 192.168.1.142:/var/mnt /var/mnt/tmp -o proto=rdma
 
 # for nfs4 only
 sudo systemctl mask --now rpc-statd.service rpcbind.service rpcbind.socket
@@ -122,56 +119,20 @@ sudo tcpdump -s0 -i enp15s0np0 host 192.168.1.142 -w /tmp/nfs.pcap
 sudo mount -t nfs 192.168.1.142:/var/mnt/h /var/mnt/h -vvvv -o proto=tcp,vers=4
 sudo pkill tcpdump
 
-# see nfs stats
-nfsstat
-
 # nfs listener ports
 sudo nfsdctl listener
 # rdma:[::]:20049
 # rdma:0.0.0.0:20049
 # tcp:[::]:2049
 # tcp:0.0.0.0:2049
-
-# shows that a failed nfs4 mount is sitting in some kernel queue
-sudo nfsdctl status
-
-# I restarted the server and it showed a client connection sitting in nfs-mounts nfsctl status?
-
-# failed v4
-Nov 29 15:25:47 rack4 rpc.mountd[1047643]: sunrpc_notify_handler: cache_mask=1
-Nov 29 15:25:47 rack4 rpc.mountd[1047643]: v4root_create: path '/' flags 0x12403
-Nov 29 15:25:47 rack4 rpc.mountd[1047643]: v4root_create: path '/var' flags 0x10403
-Nov 29 15:25:47 rack4 rpc.mountd[1047643]: v4root_create: path '/var/mnt' flags 0x10403
-Nov 29 15:25:47 rack4 rpc.mountd[1047643]: cache_nl_process_ip_map: 1 pending ip_map requests
-Nov 29 15:25:47 rack4 rpc.mountd[1047643]: successful authentication for IP 192.168.1.220 as 192.168.1.0/24
-Nov 29 15:25:49 rack4 rpc.mountd[1047643]: v4.2 client attached: 0x9f27d3496b0c985a from "192.168.1.220:865"
-Nov 29 15:25:49 rack4 rpc.mountd[1047643]: nfsd_notify_handler: cache_mask=2
-Nov 29 15:25:49 rack4 rpc.mountd[1047643]: cache_nl_process_expkey: 1 pending expkey requests
-Nov 29 15:25:49 rack4 rpc.mountd[1047643]: nfsd_notify_handler: cache_mask=1
-Nov 29 15:25:49 rack4 rpc.mountd[1047643]: cache_nl_process_export: 1 pending export requests
-Nov 29 15:25:49 rack4 rpc.mountd[1047643]: cache_nl_set_reqs: SET_REQS failed: -7
-
-# sucess mount v3, then umount
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: Received NULL request from 192.168.1.220
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: Received NULL request from 192.168.1.220
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: Received MNT3(/var/mnt/h) request from 192.168.1.220
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: v4root_create: path '/' flags 0x12403
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: v4root_create: path '/var' flags 0x10403
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: v4root_create: path '/var/mnt' flags 0x10403
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: authenticated mount request from 192.168.1.220:1017 for /var/mnt/h (/var/mnt/h)
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: granted access to /var/mnt/h for 192.168.1.0/24
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: nfsd_notify_handler: cache_mask=2
-Nov 29 15:22:43 rack4 rpc.mountd[963882]: cache_nl_process_expkey: 1 pending expkey requests
-Nov 29 15:23:36 rack4 rpc.mountd[963882]: Received NULL request from 192.168.1.220
-Nov 29 15:23:36 rack4 rpc.mountd[963882]: Received UMNT(/var/mnt/h) request from 192.168.1.220
-Nov 29 15:23:36 rack4 rpc.mountd[963882]: authenticated unmount request from 192.168.1.220:746 for /var/mnt/h (/var/mnt/h)
 ```
 
 ## nfsv4 only
 
-For the future, since I can't get a v4 mount to work since I updated the other day. Either the client default has changed
-to V4.2 since the update, or something has broken underneath me. Not sure why the mount command would hang indefinitely
-on a configuration problem, but I think it's fair to say that this is not well-designed software.
+Not sure why the mount command would hang indefinitely on a configuration problem, but I think it's fair to say that
+this is not well-designed software. You get what you pay for I guess.
+
+These below are executed by mise bootstrap, but for reference:
 
 ```bash
 sudo nfsconf --set nfsd vers3 n
@@ -189,9 +150,19 @@ sudo systemctl daemon-reload
 sudo systemctl restart nfs-server
 ```
 
----
+I just write the whole nfs.conf file using mise.bootstrap instead of this
 
----
+```toml
+[bootstrap.hooks.final]
+run = '''
+sudo nfsconf --set nfsd vers3 n
+sudo nfsconf --set nfsd udp n
+sudo nfsconf --set nfsd tcp y
+sudo nfsconf --set nfsd vers4.2 y
+sudo nfsconf --set nfsd rdma y
+sudo exportfs -ra
+'''
+```
 
 ---
 
@@ -221,6 +192,7 @@ it's been replaced with libcppjson26.
 
 ## ref
 
+https://www.simplified.guide/nfs/server-nfsv4-only-configure
 https://manpages.ubuntu.com/manpages/noble/man1/nfstest_rdma.1.html
 http://www.unstructureddatatips.com/onefs-nfs-over-rdma-client-configuration/
 https://forum.level1techs.com/t/does-anybody-here-have-experience-setting-up-nfsordma-in-ubuntu-18-04-lts-with-the-inbox-driver/152774/33
@@ -241,3 +213,48 @@ https://forums.developer.nvidia.com/t/pfc-not-working-with-rdma-over-rocev2-and-
 - https://docs.nvidia.com/networking/display/mlnxofedv497100lts/rdma+over+converged+ethernet+(roce)
 - https://enterprise-support.nvidia.com/s/article/recommended-network-configuration-examples-for-roce-deployment
 - https://enterprise-support.nvidia.com/s/article/howto-set-egress-tos-dscp-on-rdma-cm-qps
+
+## nfsv4 upgrade broke /etc/exports
+
+Clients were timing out or hanging indefinitely, for any proto (rdma, tcp, udp). No useful errors in the service logs.
+Solution: despite what I read on random internet blogs, nfsv4 (in this case) requires the virtual fs root, indicated as
+an export in /etc/exports maked with `fsid=0` or `fsid=root`. Then, mounting folders under that virutal root would use
+a path relative to that root. Folders elsewhere on the server would bind mount the shared folder to a place under the
+virtual root, for, um, permissions, and security ... reasons. Why not.
+
+```bash
+# shows that a failed nfs4 mount is sitting in some kernel queue
+sudo nfsdctl status
+
+# I restarted the server and it showed a client connection sitting in nfs-mounts nfsctl status?
+
+sudo journalctl -f -u nfs-mountd
+# failed v4
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: sunrpc_notify_handler: cache_mask=1
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: v4root_create: path '/' flags 0x12403
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: v4root_create: path '/var' flags 0x10403
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: v4root_create: path '/var/mnt' flags 0x10403
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: cache_nl_process_ip_map: 1 pending ip_map requests
+Nov 29 15:25:47 rack4 rpc.mountd[1047643]: successful authentication for IP 192.168.1.220 as 192.168.1.0/24
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: v4.2 client attached: 0x9f27d3496b0c985a from "192.168.1.220:865"
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: nfsd_notify_handler: cache_mask=2
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: cache_nl_process_expkey: 1 pending expkey requests
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: nfsd_notify_handler: cache_mask=1
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: cache_nl_process_export: 1 pending export requests
+Nov 29 15:25:49 rack4 rpc.mountd[1047643]: cache_nl_set_reqs: SET_REQS failed: -7
+
+# sucess mount v3, then umount
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: Received NULL request from 192.168.1.220
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: Received NULL request from 192.168.1.220
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: Received MNT3(/var/mnt/h) request from 192.168.1.220
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: v4root_create: path '/' flags 0x12403
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: v4root_create: path '/var' flags 0x10403
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: v4root_create: path '/var/mnt' flags 0x10403
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: authenticated mount request from 192.168.1.220:1017 for /var/mnt/h (/var/mnt/h)
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: granted access to /var/mnt/h for 192.168.1.0/24
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: nfsd_notify_handler: cache_mask=2
+Nov 29 15:22:43 rack4 rpc.mountd[963882]: cache_nl_process_expkey: 1 pending expkey requests
+Nov 29 15:23:36 rack4 rpc.mountd[963882]: Received NULL request from 192.168.1.220
+Nov 29 15:23:36 rack4 rpc.mountd[963882]: Received UMNT(/var/mnt/h) request from 192.168.1.220
+Nov 29 15:23:36 rack4 rpc.mountd[963882]: authenticated unmount request from 192.168.1.220:746 for /var/mnt/h (/var/mnt/h)
+```

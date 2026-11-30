@@ -61,6 +61,8 @@ ls /dev/infiniband/
 
 ## Nvidia DOCA
 
+Nonworking on fedora atomic
+
 https://networking-docs.nvidia.com/doca/archive/3-4-0/doca-host-installation-and-upgrade#DOCA-Extra-Package-and-doca-kernel-support
 
 install

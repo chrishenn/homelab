@@ -11,7 +11,6 @@ sudo apt install -y \
 sudo systemctl enable --now nfs-kernel-server
 
 echo 'rpcrdma' | sudo tee /etc/modules-load.d/rdma.conf
-echo 'rdma 20049' | sudo tee /proc/fs/nfsd/portlist
 sudo modprobe rpcrdma svcrdma xprtrdma
 
 # necessary?
@@ -21,18 +20,7 @@ sudo nano /etc/nfs.conf
 # rdma=on
 # rdma-port=20049
 
-sudo systemctl restart nfs-kernel-server
-
-# shares: regular
-echo '/tmp *(rw,async,insecure,no_subtree_check,no_root_squash)' | sudo tee -a /etc/exports
-echo '/tmp 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash)' | sudo tee -a /etc/exports
-# shares: zfs. note: exports from zfs go into /etc/exports.d/zfs.exports
-sudo zfs set sharenfs="rw=@192.168.1.0/24,async,insecure,no_subtree_check,no_root_squash" pool1
-# turn it off using zfs
-# sudo zfs set sharenfs=off pool1
-
-# reload exports
-sudo exportfs -a
+sudo exportfs -ra
 sudo systemctl restart nfs-kernel-server
 ```
 
@@ -41,10 +29,5 @@ sudo systemctl restart nfs-kernel-server
 ```bash
 sudo apt install -y nfs-common rdma-core
 echo 'rpcrdma' | sudo tee /etc/modules-load.d/rdma.conf
-echo 'rdma 20049' | sudo tee /proc/fs/nfsd/portlist
 sudo modprobe rpcrdma svcrdma xprtrdma
-
-# mount fstab
-sudo nano /etc/fstab
-192.168.1.142:/tmp /mnt/tmp nfs defaults,proto=rdma,async,noatime,nodiratime 0 0
 ```
