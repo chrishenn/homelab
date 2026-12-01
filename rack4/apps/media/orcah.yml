@@ -1,3 +1,5 @@
+# env vars are amateurish - no defaults
+
 ---
 x-orcah: &orcah
   profiles: [orcah]
@@ -8,19 +10,21 @@ x-orcah_env: &orcah_env
   WEB_APP_URL: http://orcah:3745
   BACKGROUND_JOBS_URL: http://orcah_background:4000
   NODE_ENV: production
-  ANONYMIZED_TELEMETRY: FALSE
+  ANONYMIZED_TELEMETRY: false
+  SESSION_SECRET: ${ORCAH_SESSION_SECRET}
+  ENCRYPTION_KEY: ${ORCAH_ENCRYPTION_KEY}
 
-  DATABASE_URL: postgresql://orcah:orcah@orcah_db:5432/orcah
+  DATABASE_URL: postgresql://orcah:orcah@orcah_db/orcah
   POSTGRES_USER: orcah
   POSTGRES_PASSWORD: orcah
   POSTGRES_DB: orcah
-  REDIS_URL: redis://orcah_redis:6379
+  REDIS_URL: redis://orcah_redis
   REDIS_HOST: orcah_redis
+  REDIS_PORT: 6379
   CHROMA_HOST: orcah_chroma
   ML_HOST: orcah_ml
-
-  SESSION_SECRET: ${ORCAH_SESSION_SECRET}
-  ENCRYPTION_KEY: ${ORCAH_ENCRYPTION_KEY}
+  ML_PORT: 8765
+  BACKGROUND_JOBS_PORT: 4000
 
   MAX_CONCURRENT_ANALYSES: 1
   MAX_CONCURRENT_TRANSCRIPTIONS: 1
@@ -38,12 +42,6 @@ x-orcah_env: &orcah_env
   UNKNOWN_FACES_DIR: /app/data/.unknown_faces
   KNOWN_FACES_FILE: /app/data/.faces.json
   KNOWN_FACES_FILE_LOADED: /app/data/.known_faces.json
-  CHROMA_PORT: 8000
-  PORT: 3745
-  BACKGROUND_JOBS_PORT: 4000
-  ML_PORT: 8765
-  REDIS_PORT: 6379
-  POSTGRES_PORT: 5432
 
 services:
   orcah:
@@ -98,7 +96,7 @@ services:
       NVIDIA_DRIVER_CAPABILITIES: compute,utility
     volumes:
       - $DATA/orcah/media:/media/videos:ro
-      - $DATA/orcah/models:/ml-models:rw
+      - $DATA/orcah/models:/ml-models
       - $DATA/orcah/data:/app/data
 
   orcah_background:
@@ -117,9 +115,9 @@ services:
       NVIDIA_VISIBLE_DEVICES: all
       NVIDIA_DRIVER_CAPABILITIES: compute,utility
     volumes:
-      - $DATA/orcah/media:/media/videos:rw
+      - $DATA/orcah/media:/media/videos
+      - $DATA/orcah/models:/app/ml-models
       - $DATA/orcah/data:/app/data
-      - $DATA/orcah/models:/app/ml-models:rw
 
   orcah_chroma:
     <<: *orcah

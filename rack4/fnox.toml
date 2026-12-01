@@ -388,3 +388,5 @@ OVERTCHAT_OIDC_CLIENT = { provider = "op", value = "op://homelab/overtchat/oidc_
 OVERTCHAT_OIDC_SECRET = { provider = "op", value = "op://homelab/overtchat/oidc_secret" }
 STASH_OIDC_CLIENT = { provider = "op", value = "op://homelab/STASH/oidc_client" }
 STASH_OIDC_SECRET = { provider = "op", value = "op://homelab/STASH/oidc_secret" }
+CALRS_OIDC_CLIENT = { provider = "bw", value = "calrs/oidc_client" }
+CALRS_OIDC_SECRET = { provider = "bw", value = "calrs/oidc_secret" }

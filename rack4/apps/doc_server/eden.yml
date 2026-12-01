@@ -4,6 +4,7 @@ services:
     profiles: [eden]
     image: ghcr.io/stffnb/edentext
     container_name: eden
+    restart: unless-stopped
     environment:
       EDENTEXT_AI_PROXY_UPSTREAM: http://ollama:11434
       EDENTEXT_AI_MODEL: qwen3:14b

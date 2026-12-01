@@ -1,0 +1,109 @@
+# hardcoded database service name. We're done here
+---
+x-kyoo: &kyoo
+  profiles: [kyoo]
+  restart: unless-stopped
+  networks: [kyoo]
+  environment:
+    POSTGRES_URL: postgres://kyoo:kyoo@kyoo_db:5432/kyoo?sslmode=verify-full
+    PGUSER: kyoo
+    PGPASSWORD: kyoo
+    PGDATABASE: kyoo
+    PGHOST: kyoo_db
+    PGPORT: 5432
+
+services:
+  kyoo:
+    <<: *kyoo
+    image: ghcr.io/zoriya/kyoo_front:edge
+    container_name: kyoo
+    environment:
+      KYOO_URL: http://kyoo_api:5000/api
+    networks: [kyoo, newt]
+    labels:
+      pangolin.public-resources.kyoo.name: kyoo
+      pangolin.public-resources.kyoo.full-domain: kyoo.chenn.dev
+      pangolin.public-resources.kyoo.mode: http
+
+      pangolin.public-resources.kyoo.targets[0].method: http
+      pangolin.public-resources.kyoo.targets[0].path-match: prefix
+      pangolin.public-resources.kyoo.targets[0].path: /
+      pangolin.public-resources.kyoo.targets[0].port: 8901
+      pangolin.public-resources.kyoo.targets[0].priority: 1
+
+  kyoo_api:
+    <<: *kyoo
+    image: ghcr.io/zoriya/kyoo_api:edge
+    container_name: kyoo_api
+    depends_on: {kyoo_db: {condition: service_healthy}}
+    environment:
+      JWT_ISSUER: https://kyoo.chenn.dev
+      IMAGES_PATH: /images
+    volumes:
+      - $DATA/kyoo/images:/images
+    labels:
+      pangolin.public-resources.kyoo.targets[1].method: http
+      pangolin.public-resources.kyoo.targets[1].path-match: prefix
+      pangolin.public-resources.kyoo.targets[1].path: /swagger
+      pangolin.public-resources.kyoo.targets[1].port: 5000
+      pangolin.public-resources.kyoo.targets[1].priority: 2
+
+      pangolin.public-resources.kyoo.targets[2].method: http
+      pangolin.public-resources.kyoo.targets[2].path-match: prefix
+      pangolin.public-resources.kyoo.targets[2].path: /api/
+      pangolin.public-resources.kyoo.targets[2].port: 5000
+      pangolin.public-resources.kyoo.targets[2].priority: 3
+
+  kyoo_scanner:
+    <<: *kyoo
+    image: ghcr.io/zoriya/kyoo_scanner:edge
+    container_name: kyoo_scanner
+    environment:
+      KYOO_URL: http://kyoo_api:5000/api
+      JWKS_URL: http://kyoo_auth:4568/.well-known/jwks.json
+      JWT_ISSUER: https://kyoo.chenn.dev
+    volumes:
+      - $MEDIA:/video:ro
+
+  kyoo_transcoder:
+    <<: *kyoo
+    image: ghcr.io/zoriya/kyoo_transcoder:edge
+    container_name: kyoo_transcoder
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+              driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+    environment:
+      GOCODER_HWACCEL: nvidia
+      JWKS_URL: http://kyoo_auth:4568/.well-known/jwks.json
+    volumes:
+      - $MEDIA:/video:ro
+      - $DATA/kyoo/cache:/cache
+      - $DATA/kyoo/metadata:/metadata
+    networks:
+      kyoo: {aliases: [transcoder]}
+      newt:
+
+  kyoo_db:
+    <<: *kyoo
+    image: postgres:18-alpine
+    container_name: kyoo_db
+    environment:
+      POSTGRES_USER: kyoo
+      POSTGRES_PASSWORD: kyoo
+      POSTGRES_DB: kyoo
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - $DATA/kyoo/db:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -q -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+networks:
+  kyoo:
