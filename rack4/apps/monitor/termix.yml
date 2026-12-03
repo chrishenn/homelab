@@ -2,30 +2,32 @@
 services:
   termix:
     profiles: [termix]
-    image: ghcr.io/lukegus/termix:latest
+    image: ghcr.io/termix-ssh/termix:latest-full
     container_name: termix
     restart: unless-stopped
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, KILL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
     volumes:
       - $DATA/termix:/app/data
     environment:
-      PORT: 8080
+      PUID: ${PUID}
+      PGID: ${PGID}
       ALLOW_REGISTRATION: false
+      TRUSTED_PROXIES: ${NEWT_SUBNET}
 
-      ENABLE_GUACAMOLE: true
-      GUACD_URL: tcp://termix_guacd:4822
-      GUACD_TUNNEL_HOST: termix
-      GUACD_RECORDING_PATH: /termix-data/session_recordings/guacamole
-
-      OIDC_CLIENT_ID: $TERMIX_OIDC_CLIENT
-      OIDC_CLIENT_SECRET: $TERMIX_OIDC_SECRET
-      OIDC_ISSUER_URL: $OIDC
+      OIDC_ALLOW_REGISTRATION: true
+      OIDC_SILENT_LOGIN_DEFAULT: true
+      OIDC_CLIENT_ID: ${TERMIX_OIDC_CLIENT}
+      OIDC_CLIENT_SECRET: ${TERMIX_OIDC_SECRET}
+      OIDC_ISSUER_URL: ${OIDC}
       OIDC_AUTHORIZATION_URL: https://pocketid.chenn.dev/authorize
       OIDC_TOKEN_URL: https://pocketid.chenn.dev/api/oidc/token
       OIDC_USERINFO_URL: https://pocketid.chenn.dev/api/oidc/userinfo
       OIDC_SCOPES: openid email profile groups
       OIDC_ADMIN_GROUP: admin
-      OIDC_ALLOW_REGISTRATION: true
-    networks: [termix, newt, traefik]
+    networks: [newt, traefik]
     labels:
       homepage.group: Monitoring
       homepage.name: Termix
@@ -33,28 +35,26 @@ services:
       homepage.href: https://termix.chenn.dev
       homepage.description: Server Manager
 
-      traefik.enable: true
-      traefik.http.routers.termix.rule: Host(`termix.henn.dev`)
-      traefik.http.routers.termix.entrypoints: websecure
-      traefik.http.routers.termix.middlewares: hdrs@file
-      traefik.http.routers.termix.tls.certresolver: cf
-      traefik.http.services.termix.loadbalancer.server.port: 8080
-
       pangolin.public-resources.termix.name: termix
       pangolin.public-resources.termix.full-domain: termix.chenn.dev
       pangolin.public-resources.termix.mode: http
       pangolin.public-resources.termix.targets[0].method: http
       pangolin.public-resources.termix.targets[0].port: 8080
-      pangolin.public-resources.termix.policy: chris
+      pangolin.public-resources.termix.policy: arr
 
-  termix_guacd:
-    profiles: [termix]
-    image: guacamole/guacd:1.6.0
-    container_name: termix_guacd
-    restart: unless-stopped
-    volumes:
-      - $DATA/termix:/termix-data
-    networks: [termix]
+      pangolin.public-resources.termix.rules[0].action: allow
+      pangolin.public-resources.termix.rules[0].match: path
+      pangolin.public-resources.termix.rules[0].value: /plugin-assets/*
+      pangolin.public-resources.termix.rules[1].action: allow
+      pangolin.public-resources.termix.rules[1].match: path
+      pangolin.public-resources.termix.rules[1].value: /plugin-api/*
+      pangolin.public-resources.termix.rules[2].action: allow
+      pangolin.public-resources.termix.rules[2].match: path
+      pangolin.public-resources.termix.rules[2].value: /plugin-ws/*
 
-networks:
-  termix:
+    healthcheck:
+      test: termix-health
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
