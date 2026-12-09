@@ -1,0 +1,99 @@
+# I started filling in values, but then realized that there are also setup vars missing from the compose file that I hadn't seen,
+# and now I don't care enough to continue
+---
+x-ianua: &ianua
+  profiles: [ianua]
+  networks: [ianua]
+  restart: unless-stopped
+
+x-ianua_env: &ianua_env
+  APP_BASE_URL: https://ianua.chenn.dev
+  TRUSTED_PROXIES: $NEWT_SUBNET
+  DATABASE_URL: postgres://ianua_app:ianua_app@ianua_db/ianua
+  MIGRATION_DATABASE_URL: postgres://ianua:ianua@ianua_db/ianua
+  AUDIT_PURGE_DATABASE_URL: postgres://ianua_audit_purge:ianua_audit_purge@ianua_db/ianua
+  NATS_URL: nats://ianua_nats:4222
+  BUS_URL: nats://ianua_nats:4222
+  CACHE_URL: redis://ianua_redis:6379
+  PROXY_BASE_DOMAIN: zero.localhost
+  DATABASE_MAX_CONNECTIONS: 10
+
+  HMAC_SECRET: d70160da71a33d3697e927160f45e6c633e89eed0eaedb087534b1c4e26b65e4
+  EVENT_SIGNING_SECRET: d64f8fedbe78d820353a7473144efef256ff16570bc1973fdfadda9e8788b062
+  ENCRYPTION_KEY: eb047a029f774c36099e82d959f83ccdf7dc12e229f4e4ba0a854aeeeb7326d1
+  EMAIL_PROVIDER: none
+
+x-ianua_sec: &ianua_sec
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  ianua:
+    <<: *ianua
+    <<: *ianua_sec
+    image: ${REGISTRY}/ianua/ianua
+    build:
+      context: https://github.com/IanuaIDP/ianua.git
+      dockerfile: docker/Dockerfile
+      target: server
+    #    ports:
+    #      - "3000:3000"
+    environment:
+      <<: *ianua_env
+      APP_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      MODE: all
+
+  ianua_zero:
+    <<: *ianua
+    <<: *ianua_sec
+    image: ${REGISTRY}/ianua/ianua_zero
+    build:
+      context: https://github.com/IanuaIDP/ianua.git
+      dockerfile: docker/Dockerfile
+      target: zero
+    #    ports:
+    #      - "8080:8080"
+    environment:
+      <<: *ianua_env
+      PROXY_LISTEN: 0.0.0.0:8080
+      PROXY_JWKS_TTL_SECS: 300
+      IANUA_API_INTERNAL_URL: http://ianua:3001
+      RUST_LOG: info,ianua_zero=debug
+
+  ianua_nats:
+    <<: *ianua
+    image: nats:2-alpine
+    container_name: ianua_nats
+    command: --jetstream --store_dir /data
+    volumes:
+      - $DATA/ianua/nats:/data
+
+  ianua_db:
+    <<: *ianua
+    image: postgres:18-alpine
+    container_name: ianua_db
+    volumes:
+      - $DATA/ianua/ianua_db:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: ianua
+      POSTGRES_USER: ianua
+      POSTGRES_PASSWORD: ianua
+    healthcheck:
+      test: pg_isready -q -U $$POSTGRES_USER -d $$POSTGRES_DB
+
+  ianua_redis:
+    <<: *ianua
+    image: valkey/valkey:alpine
+    container_name: ianua_redis
+    volumes:
+      - $DATA/ianua/redis:/data
+    healthcheck:
+      test: valkey-cli ping
+
+networks:
+  ianua:

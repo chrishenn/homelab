@@ -1,0 +1,43 @@
+# permanent room password is in docker log
+---
+configs:
+  couchwave:
+    content: |
+      {
+        "password": "${COUCHWAVE_ROOM_PASS}",
+        "port": 3000,
+        "votePercent": 60,
+        "maxVideoHours": 3,
+        "downloadAhead": 20,
+        "downloadsAtOnce": 3,
+        "public": true,
+        "countMe": false,
+        "klipyKey": "${KLIPY_KEY}",
+        "gifFilter": "off"
+      }
+
+services:
+  couchwave:
+    profiles: [couchwave]
+    image: ghcr.io/hoyle95/couchwave:beta
+    container_name: couchwave
+    restart: unless-stopped
+    configs:
+      - source: couchwave
+        target: /app/data/config.json
+    volumes:
+      - $DATA/couchwave/data:/app/data
+    networks: [newt]
+    labels:
+      homepage.group: Movies and TV
+      homepage.name: Couchwave
+      homepage.icon: https://icons.chenn.dev/custom/couchwave.svg
+      homepage.href: https://couchwave.chenn.dev
+      homepage.description: Youtube Watch Party
+
+      pangolin.public-resources.couchwave.name: couchwave
+      pangolin.public-resources.couchwave.full-domain: couchwave.chenn.dev
+      pangolin.public-resources.couchwave.mode: http
+      pangolin.public-resources.couchwave.targets[0].method: http
+      pangolin.public-resources.couchwave.targets[0].port: 3000
+      pangolin.public-resources.couchwave.policy: member

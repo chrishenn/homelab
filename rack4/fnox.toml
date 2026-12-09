@@ -154,7 +154,12 @@ ORCAH_ENCRYPTION_KEY = { provider = "bw", value = "orcah/ENCRYPTION_KEY" }
 PODCAST_INDEX_API_KEY = { provider = "bw", value = "podcastindex/api_key" }
 PODCAST_INDEX_API_SECRET = { provider = "bw", value = "podcastindex/api_secret" }
 
+FCAPTCHA_SECRET = { provider = "bw", value = "fcaptcha/secret" }
+FCAPTCHA_VERIFY_SECRET = { provider = "bw", value = "fcaptcha/verify_secret" }
+
 OVERTCHAT_BETTER_AUTH_SECRET = { provider = "bw", value = "overtchat/better_auth_secret" }
+
+COUCHWAVE_ROOM_PASS = { provider = "bw", value = "couchwave/room_pass" }
 
 KEPT_SECRET_KEY = { provider = "bw", value = "kept/secret_key" }
 KEPT_SECRET_AUTH_SECRET = { provider = "bw", value = "kept/auth_secret" }

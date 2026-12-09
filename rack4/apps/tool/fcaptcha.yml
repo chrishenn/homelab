@@ -1,0 +1,32 @@
+---
+services:
+  fcaptcha:
+    profiles: [fcaptcha]
+    image: ghcr.io/webdecoy/fcaptcha:latest
+    container_name: fcaptcha
+    restart: unless-stopped
+    environment:
+      FCAPTCHA_SECRET: ${FCAPTCHA_SECRET}
+      FCAPTCHA_VERIFY_SECRET: ${FCAPTCHA_VERIFY_SECRET}
+      PORT: 3000
+      TRUSTED_PROXIES: ${NEWT_SUBNET}
+      FCAPTCHA_ALLOWED_HOSTNAMES:
+    healthcheck:
+      test: wget --spider -q http://localhost:3000/health
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    networks: [newt]
+    labels:
+      homepage.group: General Tools
+      homepage.name: Fcaptcha
+      homepage.icon: https://icons.chenn.dev/fcaptcha.svg
+      homepage.href: https://fcaptcha.chenn.dev
+      homepage.description: Captcha
+
+      pangolin.public-resources.fcaptcha.name: fcaptcha
+      pangolin.public-resources.fcaptcha.full-domain: fcaptcha.chenn.dev
+      pangolin.public-resources.fcaptcha.mode: http
+      pangolin.public-resources.fcaptcha.targets[0].method: http
+      pangolin.public-resources.fcaptcha.targets[0].port: 3000
+      pangolin.public-resources.fcaptcha.policy: member

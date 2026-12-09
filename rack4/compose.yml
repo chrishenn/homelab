@@ -154,6 +154,7 @@ include:
   - apps/movie/scry.yml
   - apps/movie/mediarium.yml
   - apps/movie/silo.yml
+  - apps/movie/couchwave.yml
 
   - apps/music/aurral.yml
   - apps/music/dneedle.yml
@@ -202,6 +203,7 @@ include:
   - apps/tool/sure.yml
   - apps/tool/warden.yml
   - apps/tool/calrs.yml
+  - apps/tool/fcaptcha.yml
 #  - apps/tool/netbox.yml
 #  - apps/tool/kestra.yml
 #  - apps/tool/shlink.yml
