@@ -29,6 +29,10 @@ layout:
     style: row
     columns: 5
     tab: Media
+  Forums:
+    style: row
+    columns: 5
+    tab: Media
   Movies and TV:
     style: row
     columns: 5

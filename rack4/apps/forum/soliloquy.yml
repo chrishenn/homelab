@@ -1,0 +1,27 @@
+---
+services:
+  soliloquy:
+    profiles: [soliloquy]
+    image: ${REGISTRY}/soliloquy/soliloquy
+    build: https://github.com/skorokithakis/soliloquy.git
+    container_name: soliloquy
+    restart: unless-stopped
+    environment:
+      SOLILOQUY_PORT: 80
+      SOLILOQUY_BASE_URL: https://soliloquy.chenn.dev
+    volumes:
+      - $DATA/soliloquy/data:/data
+    networks: [newt]
+    labels:
+      homepage.group: Forums
+      homepage.name: Soliloquy
+      homepage.icon: https://icons.chenn.dev/soliloquy.svg
+      homepage.href: https://soliloquy.chenn.dev
+      homepage.description: Forum
+
+      pangolin.public-resources.soliloquy.name: soliloquy
+      pangolin.public-resources.soliloquy.full-domain: soliloquy.chenn.dev
+      pangolin.public-resources.soliloquy.mode: http
+      pangolin.public-resources.soliloquy.targets[0].method: http
+      pangolin.public-resources.soliloquy.targets[0].port: 80
+      pangolin.public-resources.soliloquy.policy: member

@@ -1,3 +1,4 @@
+# config is superior to fluxer, but functionally is a bit rough around the edges - nice to have an alternative like this
 ---
 configs:
   stoat_json:

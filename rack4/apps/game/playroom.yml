@@ -1,0 +1,31 @@
+# first-time setup code prints in the docker logs
+# sudo chown -R 1000:1000 $DATA/playroom
+---
+services:
+  playroom:
+    profiles: [playroom]
+    image: ghcr.io/hexguardsec/playroom-selfhosted:latest
+    container_name: playroom
+    restart: unless-stopped
+    environment:
+      TZ: $TZ
+    volumes:
+      - $DATA/playroom/data:/app/data
+    read_only: true
+    tmpfs: /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [newt]
+    labels:
+      homepage.group: Games
+      homepage.name: Playroom
+      homepage.icon: https://icons.chenn.dev/custom/playroom.svg
+      homepage.href: https://playroom.chenn.dev
+      homepage.description: Games Manager
+
+      pangolin.public-resources.playroom.name: playroom
+      pangolin.public-resources.playroom.full-domain: playroom.chenn.dev
+      pangolin.public-resources.playroom.mode: http
+      pangolin.public-resources.playroom.targets[0].method: http
+      pangolin.public-resources.playroom.targets[0].port: 8080
+      pangolin.public-resources.playroom.policy: member

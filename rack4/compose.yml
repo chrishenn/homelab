@@ -78,7 +78,6 @@ include:
   - apps/discord/miro.yml
   - apps/discord/owncast.yml
   - apps/discord/fluxer.yml
-  - apps/discord/stoat.yml
   #  - apps/discord/chatto.yml
   #  - apps/discord/vocechat.yml
 
@@ -105,9 +104,13 @@ include:
   - apps/email/mailflow.yml
   - apps/email/stalwart.yml
 
+  - apps/forum/nodebb.yml
+  - apps/forum/soliloquy.yml
+
   - apps/game/wordle.yml
   - apps/game/questarr.yml
   - apps/game/gameyfin.yml
+  - apps/game/playroom.yml
   #  - apps/game/cs2.yml
   #  - apps/game/csgo.yml
 
@@ -132,7 +135,6 @@ include:
   - apps/media/ghost.yml
   - apps/media/metube.yml
   - apps/media/minuspod.yml
-  - apps/media/nodebb.yml
   - apps/media/opencut.yml
   - apps/media/ties.yml
   - apps/media/ytp.yml
