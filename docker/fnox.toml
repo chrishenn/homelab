@@ -20,3 +20,12 @@ SEAFILE_OIDC_SECRET = { provider = "op", value = "op://homelab/seafile/oidc_secr
 CLOUDREVE_MEILI_MASTER_KEY = { provider = "op", value = "op://homelab/cloudreve/meili_key" }
 
 NEXTCLOUD_HARP_KEY = { provider = "op", value = "op://homelab/Nextcloud/harp_key" }
+
+STOAT_VAPID_PRIVATE_KEY = { provider = "bw", value = "stoat/vapid_private_key" }
+STOAT_VAPID_PUBLIC_KEY = { provider = "bw", value = "stoat/vapid_public_key" }
+STOAT_ENCRYPTION_KEY = { provider = "bw", value = "stoat/encryption_key" }
+STOAT_LIVEKIT_KEY = { provider = "bw", value = "stoat/livekit_key" }
+STOAT_LIVEKIT_SECRET = { provider = "bw", value = "stoat/livekit_secret" }
+STOAT_TENOR = { provider = "bw", value = "stoat/TENOR" }
+
+NEXTERM_ENCRYPTION_KEY = { provider = "bw", value = "nexterm/credential" }

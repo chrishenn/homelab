@@ -1,0 +1,7 @@
+TRACEARR_SECRET = { provider = "bw", value = "tracearr/tracearr_secret" }
+TRACEARR_COOKIE_SECRET = { provider = "bw", value = "tracearr/tracearr_cookie_secret" }
+
+MYDIA_SECRET = { provider = "bw", value = "mydia/secret" }
+MYDIA_GUARDIAN = { provider = "bw", value = "mydia/guardian" }
+
+PROWLARR_API_KEY = { provider = "bw", value = "prowlarr/credential" }

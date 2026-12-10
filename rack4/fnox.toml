@@ -12,9 +12,6 @@ SYNCIN_TOKEN_REFRESH_SECRET = { provider = "bw", value = "syncin/token_refresh_s
 N8N_ENCRYPTION_KEY = { provider = "bw", value = "n8n/encryption_key" }
 N8N_LICENSE = { provider = "bw", value = "n8n/license" }
 
-TRACEARR_SECRET = { provider = "bw", value = "tracearr/tracearr_secret" }
-TRACEARR_COOKIE_SECRET = { provider = "bw", value = "tracearr/tracearr_cookie_secret" }
-
 ARCANE_ENCRYPTION_KEY = { provider = "bw", value = "arcane/encryption_key" }
 ARCANE_API_KEY = { provider = "bw", value = "arcane/api_key" }
 ARCANE_PANGOLIN_AUTH_USER = { provider = "bw", value = "arcane/auth_user" }
@@ -89,7 +86,7 @@ TRANSCODARR_SECRET = { provider = "bw", value = "transcodarr/secret" }
 TRANSCODARR_API_KEY = { provider = "bw", value = "transcodarr/credential" }
 
 RESUME_AUTH_SECRET = { provider = "bw", value = "resume/credential" }
-RESUME_KEY = { provider = "bw", value = "rxresume/api_key" }
+RESUME_KEY = { provider = "bw", value = "resume/api_key" }
 
 FILES_SECRET = { provider = "bw", value = "files/secret" }
 FILES_PASS = { provider = "bw", value = "files/password" }
@@ -113,9 +110,6 @@ OPENCUT_UPSTASH = { provider = "bw", value = "opencut/upstash" }
 
 OUTLINE_SECRET = { provider = "bw", value = "outline/secret_key" }
 OUTLINE_UTILS = { provider = "bw", value = "outline/utils_secret" }
-
-MYDIA_SECRET = { provider = "bw", value = "mydia/secret" }
-MYDIA_GUARDIAN = { provider = "bw", value = "mydia/guardian" }
 
 INFISICAL_ENCRYPTION_KEY = { provider = "bw", value = "infisical/encryption_key" }
 INFISICAL_AUTH_SECRET = { provider = "bw", value = "infisical/auth_secret" }
@@ -175,13 +169,6 @@ APPFLOWY_S3_BUCKET = { provider = "bw", value = "appflowy/s3_bucket" }
 APPFLOWY_S3_REGION = { provider = "bw", value = "appflowy/s3_region" }
 APPFLOWY_GOTRUE_JWT = { provider = "bw", value = "appflowy/gotrue_jwt" }
 
-STOAT_VAPID_PRIVATE_KEY = { provider = "bw", value = "stoat/vapid_private_key" }
-STOAT_VAPID_PUBLIC_KEY = { provider = "bw", value = "stoat/vapid_public_key" }
-STOAT_ENCRYPTION_KEY = { provider = "bw", value = "stoat/encryption_key" }
-STOAT_LIVEKIT_KEY = { provider = "bw", value = "stoat/livekit_key" }
-STOAT_LIVEKIT_SECRET = { provider = "bw", value = "stoat/livekit_secret" }
-STOAT_TENOR = { provider = "bw", value = "stoat/TENOR" }
-
 CHATTO_LIVEKIT = { provider = "bw", value = "chatto/livekit" }
 CHATTO_NATS = { provider = "bw", value = "chatto/NATS" }
 CHATTO_SIGNING = { provider = "bw", value = "chatto/SIGNING" }
@@ -220,18 +207,16 @@ STALWART_MEILI_MASTER_KEY = { provider = "bw", value = "stalwart/meili_key" }
 BULWARK_SESSION = { provider = "bw", value = "bulwark/session" }
 BULWARK_PASS = { provider = "bw", value = "bulwark/password" }
 
-HARDCOVER_TOKEN = { provider = "bw", value = "Hardcover/api_token" }
-NEXTERM_ENCRYPTION_KEY = { provider = "bw", value = "nexterm/credential" }
-TUDUDI_SECRET = { provider = "bw", value = "tududi/credential" }
-SEARXNG_SECRET = { provider = "bw", value = "searxng/credential" }
 WIREGUARD_PRIVATE_KEY = { provider = "bw", value = "proton/vpn_wireguard_private_key" }
 PROTONVPN_WG0 = { provider = "bw", value = "proton/vpn_wg0.conf" }
+
+HARDCOVER_TOKEN = { provider = "bw", value = "Hardcover/api_token" }
+TUDUDI_SECRET = { provider = "bw", value = "tududi/credential" }
+SEARXNG_SECRET = { provider = "bw", value = "searxng/credential" }
 POCKETID_SECRET = { provider = "bw", value = "pocketid/secret_key" }
 VIKUNJA_SECRET = { provider = "bw", value = "vikunja/secret" }
 RALLY_SECRET = { provider = "bw", value = "rally/secret" }
 DAWARICH_SECRET = { provider = "bw", value = "dawarich/secret" }
-
-PROWLARR_API_KEY = { provider = "bw", value = "prowlarr/credential" }
 DOCMOST_SECRET = { provider = "bw", value = "docmost/credential" }
 BYTESTASH_JWT_SECRET = { provider = "bw", value = "bytestash/jwt_secret" }
 OXICLOUD_JWT = { provider = "bw", value = "oxicloud/jwt" }

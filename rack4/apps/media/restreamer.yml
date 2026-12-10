@@ -26,7 +26,7 @@ configs:
         "destinations_file": "/data/destinations.json"
       }
 
-#services:
+# services:
 #  restreamer:
 #    profiles: [restreamer]
 #    image: ghcr.io/kreuzhofer/restreamer:main

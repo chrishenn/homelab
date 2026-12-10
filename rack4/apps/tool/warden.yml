@@ -1,3 +1,13 @@
+# I'm not sure exactly who to blame here but between vaultwarden, fnox, rbw, and bw, some or all of them are not able
+# to handle secrets for my homelab. Fnox reads a few secrets from the rack4/fnox.toml no problem. Then when I read a bunch
+# I get a few "EOF while parsing a value" and an avalanche of "you are not logged in" - even when I clearly am logged in.
+# then, I get a single "Error creating lowdb storage adapter, "Malformed JSON in file: /var/home/chris/.config/Bitwarden CLI/data.json
+# Unterminated string in JSON at position" - YOU WERE READING SUCCESSFULLY WITH THE CONFIG FILE AS IT WAS!? WHY WOULD YOU
+# CHANGE IT IN THE MIDDLE OF READING FROM THE VAULT?!
+
+# I suspect the fnox bitwarden provider, for the most part, but I don't have anything concrete to point to.
+
+# oh and it's slow as hell. not sure who to blame on that one. Unattended credentials are clunky af.
 ---
 services:
   warden:
