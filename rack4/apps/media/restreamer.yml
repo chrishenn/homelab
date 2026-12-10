@@ -1,10 +1,3 @@
-# not sure which restreamer would be better without standing them up - haven't yet, no need for one atm
-# - https://github.com/datarhei <- this is probably the one you want
-#   - https://docs.datarhei.com/restreamer/
-#   - https://docker-compose.net/m6glgh2s
-# - https://github.com/savonet/liquidsoap
-# - https://github.com/morrowshore/prism
-# - https://github.com/kreuzhofer/restreamer/tree/main
 ---
 configs:
   restreamer:
@@ -33,14 +26,25 @@ configs:
         "destinations_file": "/data/destinations.json"
       }
 
+#services:
+#  restreamer:
+#    profiles: [restreamer]
+#    image: ghcr.io/kreuzhofer/restreamer:main
+#    container_name: restreamer
+#    restart: unless-stopped
+#    #    ports:
+#    #      - "${RTMP_BIND_ADDRESS:-0.0.0.0}:1935:1935"
+#    #      - "${STATUS_BIND_ADDRESS:-127.0.0.1}:${STATUS_PORT:-8080}:8080"
+#    volumes:
+#      - $DATA/restreamer/data:/data
+
+---
 services:
   restreamer:
     profiles: [restreamer]
-    image: ghcr.io/kreuzhofer/restreamer:main
+    image: datarhei/restreamer:cuda-latest
     container_name: restreamer
     restart: unless-stopped
-    #    ports:
-    #      - "${RTMP_BIND_ADDRESS:-0.0.0.0}:1935:1935"
-    #      - "${STATUS_BIND_ADDRESS:-127.0.0.1}:${STATUS_PORT:-8080}:8080"
+
     volumes:
       - $DATA/restreamer/data:/data

@@ -1,3 +1,4 @@
+# first-time admin url in docker logs
 ---
 services:
   soliloquy:
@@ -7,7 +8,6 @@ services:
     container_name: soliloquy
     restart: unless-stopped
     environment:
-      SOLILOQUY_PORT: 80
       SOLILOQUY_BASE_URL: https://soliloquy.chenn.dev
     volumes:
       - $DATA/soliloquy/data:/data
@@ -15,7 +15,7 @@ services:
     labels:
       homepage.group: Forums
       homepage.name: Soliloquy
-      homepage.icon: https://icons.chenn.dev/soliloquy.svg
+      homepage.icon: https://icons.chenn.dev/custom/soliloquy.svg
       homepage.href: https://soliloquy.chenn.dev
       homepage.description: Forum
 
@@ -23,5 +23,5 @@ services:
       pangolin.public-resources.soliloquy.full-domain: soliloquy.chenn.dev
       pangolin.public-resources.soliloquy.mode: http
       pangolin.public-resources.soliloquy.targets[0].method: http
-      pangolin.public-resources.soliloquy.targets[0].port: 80
+      pangolin.public-resources.soliloquy.targets[0].port: 8080
       pangolin.public-resources.soliloquy.policy: member
