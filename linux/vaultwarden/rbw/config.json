@@ -1,0 +1,12 @@
+{
+  "email": "christopherpenn1000@gmail.com",
+  "sso_id": "0038174c-6e10-498e-8eae-0cf3a6033e59",
+  "base_url": "https://warden.chenn.dev",
+  "identity_url": null,
+  "ui_url": "https://warden.chenn.dev",
+  "notifications_url": null,
+  "lock_timeout": 3600,
+  "sync_interval": 3600,
+  "pinentry": "pinentry",
+  "client_cert_path": null
+}

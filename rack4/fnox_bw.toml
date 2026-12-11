@@ -1,0 +1,373 @@
+[secrets]
+VPS0_PANGOLIN_ENDPOINT = { provider = "bw", value = "pangolin/vps0_pangolin_endpoint" }
+RACK4_DOCKER_NEWT_ID = { provider = "bw", value = "pangolin/rack4_docker_newt_id" }
+RACK4_DOCKER_NEWT_SECRET = { provider = "bw", value = "pangolin/rack4_docker_newt_secret" }
+RACK4_NEWT_ID = { provider = "bw", value = "pangolin/rack4_newt_id" }
+RACK4_NEWT_SECRET = { provider = "bw", value = "pangolin/rack4_newt_secret" }
+
+SYNCIN_ENCRYPTION_KEY = { provider = "bw", value = "syncin/encryption_key" }
+SYNCIN_TOKEN_ACCESS_SECRET = { provider = "bw", value = "syncin/token_access_secret" }
+SYNCIN_TOKEN_REFRESH_SECRET = { provider = "bw", value = "syncin/token_refresh_secret" }
+
+N8N_ENCRYPTION_KEY = { provider = "bw", value = "n8n/encryption_key" }
+N8N_LICENSE = { provider = "bw", value = "n8n/license" }
+
+ARCANE_ENCRYPTION_KEY = { provider = "bw", value = "arcane/encryption_key" }
+ARCANE_API_KEY = { provider = "bw", value = "arcane/api_key" }
+ARCANE_PANGOLIN_AUTH_USER = { provider = "bw", value = "arcane/auth_user" }
+ARCANE_PANGOLIN_AUTH_PASS = { provider = "bw", value = "arcane/auth_pass" }
+
+BESZEL_KEY = { provider = "bw", value = "beszel/key" }
+BESZEL_TOKEN = { provider = "bw", value = "beszel/token" }
+
+GENIUS_API_CLIENT = { provider = "bw", value = "genius/api_client" }
+GENIUS_API_SECRET = { provider = "bw", value = "genius/api_secret" }
+
+FIZZY_KEY = { provider = "bw", value = "fizzy/key" }
+FIZZY_VAPID_PUBLIC = { provider = "bw", value = "fizzy/vapid_public" }
+FIZZY_VAPID_PRIVATE = { provider = "bw", value = "fizzy/vapid_private" }
+
+CALICH_GOOGLE_CLIENT_ID = { provider = "bw", value = "calich/google_client_id" }
+CALICH_GOOGLE_CLIENT_SECRET = { provider = "bw", value = "calich/google_client_secret" }
+CALICH_KEY = { provider = "bw", value = "calich/key" }
+
+KEEPER_BETTER_AUTH_SECRET = { provider = "bw", value = "keeper/better_auth_secret" }
+KEEPER_ENCRYPTION_KEY = { provider = "bw", value = "keeper/encryption_key" }
+KEEPER_GOOGLE_CLIENT_ID = { provider = "bw", value = "keeper/google_client_id" }
+KEEPER_GOOGLE_CLIENT_SECRET = { provider = "bw", value = "keeper/google_client_secret" }
+
+HULY_DOMAIN = { provider = "bw", value = "huly/domain" }
+HULY_S3_KEY = { provider = "bw", value = "huly/s3_key" }
+HULY_S3_ACCESS = { provider = "bw", value = "huly/s3_access" }
+HULY_S3_RPC = { provider = "bw", value = "huly/s3_rpc" }
+HULY_S3_BUCKET = { provider = "bw", value = "huly/s3_bucket" }
+HULY_S3_REGION = { provider = "bw", value = "huly/s3_region" }
+HULY_SECRET = { provider = "bw", value = "huly/secret" }
+
+MUSUBI_GOOGLE_CLIENT_ID = { provider = "bw", value = "musubi/google_client_id" }
+MUSUBI_GOOGLE_CLIENT_SECRET = { provider = "bw", value = "musubi/google_client_secret" }
+MUSUBI_BETTER_AUTH_SECRET = { provider = "bw", value = "musubi/better_auth_secret" }
+
+KURRIER_GOOGLE_CLIENT_ID = { provider = "bw", value = "kurrier/google_client_id" }
+KURRIER_GOOGLE_CLIENT_SECRET = { provider = "bw", value = "kurrier/google_client_secret" }
+
+LASTFM_API_KEY = { provider = "bw", value = "lastfm/api_key" }
+LASTFM_API_SECRET = { provider = "bw", value = "lastfm/api_secret" }
+
+PAPERLESS_SECRET_KEY = { provider = "bw", value = "paperless/secret_key" }
+PAPERLESS_TOKEN = { provider = "bw", value = "paperless/token" }
+
+DOCU_SECRET = { provider = "bw", value = "documenso/docu_secret" }
+DOCU_ENCRYPTION_KEY = { provider = "bw", value = "documenso/docu_encryption_key" }
+DOCU_ENCRYPTION_SECOND_KEY = { provider = "bw", value = "documenso/docu_encryption_second_key" }
+DOCU_SIGNING_PASS = { provider = "bw", value = "documenso/docu_signing_pass" }
+
+WASABI_URL = { provider = "bw", value = "wasabi/wasabi_url" }
+WASABI_ACCESS_KEY = { provider = "bw", value = "wasabi/access_key" }
+WASABI_SECRET_KEY = { provider = "bw", value = "wasabi/secret_key" }
+WASABI_RESTIC_PASSWORD = { provider = "bw", value = "wasabi/wasabi_restic_password" }
+
+GDRIVE_CLIENT_ID = { provider = "bw", value = "gdrive/client_id" }
+GDRIVE_CLIENT_SECRET = { provider = "bw", value = "gdrive/client_secret" }
+GDRIVE_ACCESS_TOKEN = { provider = "bw", value = "gdrive/access_token" }
+
+RCLONE_FILEN_EMAIL = { provider = "bw", value = "filen/username" }
+RCLONE_FILEN_PASSWORD = { provider = "bw", value = "filen/password_obs" }
+RCLONE_FILEN_API_KEY = { provider = "bw", value = "filen/api_key_obs" }
+
+FILEN_EMAIL = { provider = "bw", value = "filen/username" }
+FILEN_PASSWORD = { provider = "bw", value = "filen/password" }
+FILEN_2FA_CODE = { provider = "bw", value = "filen/2fa_recovery" }
+
+KARAKEEP_NEXTAUTH_SECRET = { provider = "bw", value = "karakeep/nextauth_secret" }
+KARAKEEP_MEILI_MASTER_KEY = { provider = "bw", value = "karakeep/meili_master_key" }
+
+TRANSCODARR_SECRET = { provider = "bw", value = "transcodarr/secret" }
+TRANSCODARR_API_KEY = { provider = "bw", value = "transcodarr/credential" }
+
+RESUME_AUTH_SECRET = { provider = "bw", value = "resume/credential" }
+RESUME_KEY = { provider = "bw", value = "resume/api_key" }
+
+FILES_SECRET = { provider = "bw", value = "files/secret" }
+FILES_PASS = { provider = "bw", value = "files/password" }
+
+KANEO_S3_ACCESS = { provider = "bw", value = "kaneo/s3_access" }
+KANEO_S3_SECRET = { provider = "bw", value = "kaneo/s3_secret" }
+
+PLANE_S3_ACCESS = { provider = "bw", value = "plane/s3_access" }
+PLANE_S3_SECRET = { provider = "bw", value = "plane/s3_secret" }
+PLANE_SEARCH_PASS = { provider = "bw", value = "plane/search_pass" }
+PLANE_SECRET = { provider = "bw", value = "plane/secret" }
+
+DRIVEBASE_MASTER = { provider = "bw", value = "drivebase/master" }
+DRIVEBASE_BETTER = { provider = "bw", value = "drivebase/betterauth" }
+
+FREESOUND_CLIENT = { provider = "bw", value = "freesound/api_client" }
+FREESOUND_SECRET = { provider = "bw", value = "freesound/api_secret" }
+
+OPENCUT_BETTERAUTH = { provider = "bw", value = "opencut/betterauth" }
+OPENCUT_UPSTASH = { provider = "bw", value = "opencut/upstash" }
+
+OUTLINE_SECRET = { provider = "bw", value = "outline/secret_key" }
+OUTLINE_UTILS = { provider = "bw", value = "outline/utils_secret" }
+
+INFISICAL_ENCRYPTION_KEY = { provider = "bw", value = "infisical/encryption_key" }
+INFISICAL_AUTH_SECRET = { provider = "bw", value = "infisical/auth_secret" }
+
+MEELO_JWT = { provider = "bw", value = "meelo/jwt" }
+MEELO_MEILI = { provider = "bw", value = "meelo/meili" }
+MEELO_API = { provider = "bw", value = "meelo/api" }
+
+SAB_API_KEY = { provider = "bw", value = "sab/credential" }
+SAB_NZB_KEY = { provider = "bw", value = "sab/nzb_key" }
+NEWSHOSTING_USER = { provider = "bw", value = "newshosting/username" }
+NEWSHOSTING_PASS = { provider = "bw", value = "newshosting/password" }
+NEWSHOSTING_RETENTION = { provider = "bw", value = "newshosting/retention" }
+NEWSHOSTING_CONNECTIONS = { provider = "bw", value = "newshosting/connections" }
+NEWSHOSTING_HOST = { provider = "bw", value = "newshosting/host" }
+NEWSHOSTING_PORT = { provider = "bw", value = "newshosting/port" }
+
+CAMPFIRE_VAPID_PUBLIC_KEY = { provider = "bw", value = "campfire/vapid_public_key" }
+CAMPFIRE_VAPID_PRIVATE_KEY = { provider = "bw", value = "campfire/vapid_private_key" }
+
+NETBOX_SECRET = { provider = "bw", value = "netbox/secret" }
+NETBOX_PEPPER = { provider = "bw", value = "netbox/pepper" }
+
+MBX_S3 = { provider = "bw", value = "mbx/s3" }
+MBX_TOKEN = { provider = "bw", value = "mbx/credential" }
+
+FLOWPLAN_CALENDAR_CLIENT_ID = { provider = "bw", value = "flowplan/calendar_client_id" }
+FLOWPLAN_CALENDAR_CLIENT_SECRET = { provider = "bw", value = "flowplan/calendar_client_secret" }
+
+SILO_SECRET_KEY = { provider = "bw", value = "silo/secret_key" }
+SILO_MEILI = { provider = "bw", value = "silo/meili" }
+
+ORCAH_SESSION_SECRET = { provider = "bw", value = "orcah/SESSION_SECRET" }
+ORCAH_ENCRYPTION_KEY = { provider = "bw", value = "orcah/ENCRYPTION_KEY" }
+
+PODCAST_INDEX_API_KEY = { provider = "bw", value = "podcastindex/api_key" }
+PODCAST_INDEX_API_SECRET = { provider = "bw", value = "podcastindex/api_secret" }
+
+FCAPTCHA_SECRET = { provider = "bw", value = "fcaptcha/secret" }
+FCAPTCHA_VERIFY_SECRET = { provider = "bw", value = "fcaptcha/verify_secret" }
+
+OVERTCHAT_BETTER_AUTH_SECRET = { provider = "bw", value = "overtchat/better_auth_secret" }
+
+COUCHWAVE_ROOM_PASS = { provider = "bw", value = "couchwave/room_pass" }
+
+KEPT_SECRET_KEY = { provider = "bw", value = "kept/secret_key" }
+KEPT_SECRET_AUTH_SECRET = { provider = "bw", value = "kept/auth_secret" }
+
+MAILFLOW_ENCRYPTION = { provider = "bw", value = "mailflow/encryption" }
+MAILFLOW_VAPID_PUB = { provider = "bw", value = "mailflow/vapid_pub" }
+MAILFLOW_VAPID_PRIV = { provider = "bw", value = "mailflow/vapid_priv" }
+MAILFLOW_SESSION = { provider = "bw", value = "mailflow/session" }
+
+APPFLOWY_S3_ACCESS = { provider = "bw", value = "appflowy/s3_access" }
+APPFLOWY_S3_SECRET = { provider = "bw", value = "appflowy/s3_secret" }
+APPFLOWY_S3_BUCKET = { provider = "bw", value = "appflowy/s3_bucket" }
+APPFLOWY_S3_REGION = { provider = "bw", value = "appflowy/s3_region" }
+APPFLOWY_GOTRUE_JWT = { provider = "bw", value = "appflowy/gotrue_jwt" }
+
+CHATTO_LIVEKIT = { provider = "bw", value = "chatto/livekit" }
+CHATTO_NATS = { provider = "bw", value = "chatto/NATS" }
+CHATTO_SIGNING = { provider = "bw", value = "chatto/SIGNING" }
+CHATTO_ENCRYPTION = { provider = "bw", value = "chatto/ENCRYPTION" }
+CHATTO_CORE = { provider = "bw", value = "chatto/CORE" }
+CHATTO_ASSETS = { provider = "bw", value = "chatto/ASSETS" }
+CHATTO_VAPID_PUBLIC = { provider = "bw", value = "chatto/vapid_public" }
+CHATTO_VAPID_PRIVATE = { provider = "bw", value = "chatto/vapid_private" }
+
+FLUXER_LIVEKIT = { provider = "bw", value = "fluxer/livekit" }
+FLUXER_DB = { provider = "bw", value = "fluxer/db" }
+FLUXER_MEILI = { provider = "bw", value = "fluxer/meili" }
+FLUXER_S3 = { provider = "bw", value = "fluxer/S3" }
+FLUXER_SUDO = { provider = "bw", value = "fluxer/sudo" }
+FLUXER_CONNECTION = { provider = "bw", value = "fluxer/connection" }
+FLUXER_VAPID_PUBLIC = { provider = "bw", value = "fluxer/vapid_public" }
+FLUXER_VAPID_PRIVATE = { provider = "bw", value = "fluxer/vapid_private" }
+FLUXER_GATEWAY = { provider = "bw", value = "fluxer/gateway" }
+FLUXER_MEDIA_SECRET = { provider = "bw", value = "fluxer/media" }
+FLUXER_MEDIA_UPLOAD = { provider = "bw", value = "fluxer/upload" }
+FLUXER_ADMIN_BASE = { provider = "bw", value = "fluxer/admin_base" }
+FLUXER_ADMIN_OAUTH = { provider = "bw", value = "fluxer/admin_oauth" }
+FLUXER_ERLANG_COOKIE = { provider = "bw", value = "fluxer/erlang_cookie" }
+FLUXER_ATTACHMENT = { provider = "bw", value = "fluxer/attachment" }
+FLUXER_PSEUDONYM = { provider = "bw", value = "fluxer/pseudonym" }
+FLUXER_SETUP = { provider = "bw", value = "fluxer/setup" }
+FLUXER_ADDRESS_HASH_SECRET = { provider = "bw", value = "fluxer/address_hash_secret" }
+
+STALWART_USER = { provider = "bw", value = "stalwart/username" }
+STALWART_PASSWORD = { provider = "bw", value = "stalwart/password" }
+STALWART_RECOVERY_PASS = { provider = "bw", value = "stalwart/recovery_password" }
+STALWART_S3_RPC = { provider = "bw", value = "stalwart/s3_rpc" }
+STALWART_S3_SECRET = { provider = "bw", value = "stalwart/s3_secret" }
+STALWART_SEARCH_PASS = { provider = "bw", value = "stalwart/search_pass" }
+STALWART_MEILI_MASTER_KEY = { provider = "bw", value = "stalwart/meili_key" }
+BULWARK_SESSION = { provider = "bw", value = "bulwark/session" }
+BULWARK_PASS = { provider = "bw", value = "bulwark/password" }
+
+WIREGUARD_PRIVATE_KEY = { provider = "bw", value = "proton/vpn_wireguard_private_key" }
+PROTONVPN_WG0 = { provider = "bw", value = "proton/vpn_wg0.conf" }
+
+HARDCOVER_TOKEN = { provider = "bw", value = "Hardcover/api_token" }
+TUDUDI_SECRET = { provider = "bw", value = "tududi/credential" }
+SEARXNG_SECRET = { provider = "bw", value = "searxng/credential" }
+POCKETID_SECRET = { provider = "bw", value = "pocketid/secret_key" }
+VIKUNJA_SECRET = { provider = "bw", value = "vikunja/secret" }
+RALLY_SECRET = { provider = "bw", value = "rally/secret" }
+DAWARICH_SECRET = { provider = "bw", value = "dawarich/secret" }
+DOCMOST_SECRET = { provider = "bw", value = "docmost/credential" }
+BYTESTASH_JWT_SECRET = { provider = "bw", value = "bytestash/jwt_secret" }
+OXICLOUD_JWT = { provider = "bw", value = "oxicloud/jwt" }
+PLUTON_KEY = { provider = "bw", value = "pluton/key" }
+PORTABASE_SECRET = { provider = "bw", value = "portabase/secret" }
+PENPOT_SECRET = { provider = "bw", value = "penpot/secret" }
+ZEROBYTE_SECRET = { provider = "bw", value = "zerobyte/secret" }
+MARBLE_API_KEY = { provider = "bw", value = "marblecms/api_key" }
+PDFDING_SECRET = { provider = "bw", value = "pdfding/secret" }
+CINEPHAGE_SECRET = { provider = "bw", value = "cinephage/secret" }
+DOPLARR_BOT_TOKEN = { provider = "bw", value = "doplarr/bot_token" }
+PULSE_AUTH_PASS = { provider = "bw", value = "pulse/password" }
+ROCKET_PASS = { provider = "bw", value = "rocketchat/password" }
+SHLINK_API_KEY = { provider = "bw", value = "shlink/credential" }
+SURE_SECRET = { provider = "bw", value = "sure/secret" }
+OWLRELAY_API = { provider = "bw", value = "owlrelay/api_key" }
+PAPRA_WEBHOOK_SECRET = { provider = "bw", value = "owlrelay/papra_webhook_secret" }
+KANEO_SECRET = { provider = "bw", value = "kaneo/secret" }
+MM_SECRET = { provider = "bw", value = "mediamanager/secret" }
+WIKIGO_HTPASSWD = { provider = "bw", value = "wikigo/htpasswd" }
+ARCANE_SECRET = { provider = "bw", value = "arcane/secret" }
+DUPLICATI_SECRET = { provider = "bw", value = "duplicati/secret" }
+MATTERMOST_SEARCH_PASS = { provider = "bw", value = "mattermost/search_pass" }
+CAMPFIRE_SECRET_KEY_BASE = { provider = "bw", value = "campfire/secret_key_base" }
+DAGU_SECRET = { provider = "bw", value = "dagu/secret" }
+KAN_SECRET = { provider = "bw", value = "kan/secret" }
+HOODIK_SECRET = { provider = "bw", value = "hoodik/secret" }
+MINUSPOD_SECRET = { provider = "bw", value = "minuspod/secret" }
+KLIPY_KEY = { provider = "bw", value = "klipy/key" }
+YOUTUBE_KEY = { provider = "bw", value = "youtube_data_api_v3/credential" }
+DISCOGS_PAT = { provider = "bw", value = "discogs/pat" }
+OVERLEAF_INVITE = { provider = "bw", value = "overleaf/invite" }
+LANCACHE_DB = { provider = "bw", value = "lancache/db" }
+GHSTAT_INTERNAL = { provider = "bw", value = "ghstat/internal" }
+MIRO_KEY = { provider = "bw", value = "miro/key" }
+MIROS_KEY = { provider = "bw", value = "miro/miros_key" }
+SEND_PASS = { provider = "bw", value = "send/password" }
+RESUME_SECRET = { provider = "bw", value = "resume/secret" }
+JUUZ_PASS = { provider = "bw", value = "juuz/password" }
+GAMEYFIN_APP_KEY = { provider = "bw", value = "gameyfin/app_key" }
+VERTD_ADMIN = { provider = "bw", value = "vertd/password" }
+
+GIST_OIDC_CLIENT = { provider = "bw", value = "gist/oidc_client" }
+GIST_OIDC_SECRET = { provider = "bw", value = "gist/oidc_secret" }
+QUI_OIDC_CLIENT = { provider = "bw", value = "qui/oidc_client" }
+QUI_OIDC_SECRET = { provider = "bw", value = "qui/oidc_secret" }
+LINKDING_OIDC_CLIENT = { provider = "bw", value = "linkding/oidc_client" }
+LINKDING_OIDC_SECRET = { provider = "bw", value = "linkding/oidc_secret" }
+ARCANE_OIDC_CLIENT = { provider = "bw", value = "arcane/oidc_client" }
+ARCANE_OIDC_SECRET = { provider = "bw", value = "arcane/oidc_secret" }
+BESZEL_OIDC_CLIENT = { provider = "bw", value = "beszel/oidc_client" }
+BESZEL_OIDC_SECRET = { provider = "bw", value = "beszel/oidc_secret" }
+FORGEJO_OIDC_CLIENT = { provider = "bw", value = "forgejo/oidc_client" }
+FORGEJO_OIDC_SECRET = { provider = "bw", value = "forgejo/oidc_secret" }
+KARAKEEP_OIDC_CLIENT = { provider = "bw", value = "karakeep/oidc_client" }
+KARAKEEP_OIDC_SECRET = { provider = "bw", value = "karakeep/oidc_secret" }
+PLANKA_OIDC_CLIENT = { provider = "bw", value = "planka/oidc_client" }
+PLANKA_OIDC_SECRET = { provider = "bw", value = "planka/oidc_secret" }
+RALLY_OIDC_CLIENT = { provider = "bw", value = "rally/oidc_client" }
+RALLY_OIDC_SECRET = { provider = "bw", value = "rally/oidc_secret" }
+WARDEN_OIDC_CLIENT = { provider = "bw", value = "warden/oidc_client" }
+WARDEN_OIDC_SECRET = { provider = "bw", value = "warden/oidc_secret" }
+VIKUNJA_OIDC_CLIENT = { provider = "bw", value = "vikunja/oidc_client" }
+VIKUNJA_OIDC_SECRET = { provider = "bw", value = "vikunja/oidc_secret" }
+AIRTRAIL_OIDC_CLIENT = { provider = "bw", value = "airtrail/oidc_client" }
+AIRTRAIL_OIDC_SECRET = { provider = "bw", value = "airtrail/oidc_secret" }
+OLLAMA_OIDC_CLIENT = { provider = "bw", value = "ollama/oidc_client" }
+OLLAMA_OIDC_SECRET = { provider = "bw", value = "ollama/oidc_secret" }
+HEDGE_OIDC_CLIENT = { provider = "bw", value = "hedge/oidc_client" }
+HEDGE_OIDC_SECRET = { provider = "bw", value = "hedge/oidc_secret" }
+TERMIX_OIDC_CLIENT = { provider = "bw", value = "termix/oidc_client" }
+TERMIX_OIDC_SECRET = { provider = "bw", value = "termix/oidc_secret" }
+ZULIP_OIDC_CLIENT = { provider = "bw", value = "zulip/oidc_client" }
+ZULIP_OIDC_SECRET = { provider = "bw", value = "zulip/oidc_secret" }
+STIRLING_OIDC_CLIENT = { provider = "bw", value = "stirling/oidc_client" }
+STIRLING_OIDC_SECRET = { provider = "bw", value = "stirling/oidc_secret" }
+GITLAB_OIDC_CLIENT = { provider = "bw", value = "gitlab/oidc_client" }
+GITLAB_OIDC_SECRET = { provider = "bw", value = "gitlab/oidc_secret" }
+RESUME_OIDC_CLIENT = { provider = "bw", value = "resume/oidc_client" }
+RESUME_OIDC_SECRET = { provider = "bw", value = "resume/oidc_secret" }
+DAWARICH_OIDC_CLIENT = { provider = "bw", value = "dawarich/oidc_client" }
+DAWARICH_OIDC_SECRET = { provider = "bw", value = "dawarich/oidc_secret" }
+MM_OIDC_CLIENT = { provider = "bw", value = "mediamanager/oidc_client" }
+MM_OIDC_SECRET = { provider = "bw", value = "mediamanager/oidc_secret" }
+KESTRA_OIDC_CLIENT = { provider = "bw", value = "kestra/oidc_client" }
+KESTRA_OIDC_SECRET = { provider = "bw", value = "kestra/oidc_secret" }
+BYTESTASH_OIDC_CLIENT = { provider = "bw", value = "bytestash/oidc_client" }
+BYTESTASH_OIDC_SECRET = { provider = "bw", value = "bytestash/oidc_secret" }
+OXICLOUD_OIDC_CLIENT = { provider = "bw", value = "oxicloud/oidc_client" }
+OXICLOUD_OIDC_SECRET = { provider = "bw", value = "oxicloud/oidc_secret" }
+PENPOT_OIDC_CLIENT = { provider = "bw", value = "penpot/oidc_client" }
+PENPOT_OIDC_SECRET = { provider = "bw", value = "penpot/oidc_secret" }
+TRANSMUTE_OIDC_CLIENT = { provider = "bw", value = "transmute/oidc_client" }
+TRANSMUTE_OIDC_SECRET = { provider = "bw", value = "transmute/oidc_secret" }
+PDFDING_OIDC_CLIENT = { provider = "bw", value = "pdfding/oidc_client" }
+PDFDING_OIDC_SECRET = { provider = "bw", value = "pdfding/oidc_secret" }
+PULSE_OIDC_CLIENT = { provider = "bw", value = "pulse/oidc_client" }
+PULSE_OIDC_SECRET = { provider = "bw", value = "pulse/oidc_secret" }
+PORTABASE_OIDC_CLIENT = { provider = "bw", value = "portabase/oidc_client" }
+PORTABASE_OIDC_SECRET = { provider = "bw", value = "portabase/oidc_secret" }
+FILES_OIDC_CLIENT = { provider = "bw", value = "files/oidc_client" }
+FILES_OIDC_SECRET = { provider = "bw", value = "files/oidc_secret" }
+SYNCIN_OIDC_CLIENT = { provider = "bw", value = "syncin/oidc_client" }
+SYNCIN_OIDC_SECRET = { provider = "bw", value = "syncin/oidc_secret" }
+FILEFLOW_OIDC_CLIENT = { provider = "bw", value = "fileflow/oidc_client" }
+FILEFLOW_OIDC_SECRET = { provider = "bw", value = "fileflow/oidc_secret" }
+SURE_OIDC_CLIENT = { provider = "bw", value = "sure/oidc_client" }
+SURE_OIDC_SECRET = { provider = "bw", value = "sure/oidc_secret" }
+TUGTAINER_OIDC_CLIENT = { provider = "bw", value = "tugtainer/oidc_client" }
+TUGTAINER_OIDC_SECRET = { provider = "bw", value = "tugtainer/oidc_secret" }
+KANEO_OIDC_CLIENT = { provider = "bw", value = "kaneo/oidc_client" }
+KANEO_OIDC_SECRET = { provider = "bw", value = "kaneo/oidc_secret" }
+ZOT_OIDC_CLIENT = { provider = "bw", value = "zot/oidc_client" }
+ZOT_OIDC_SECRET = { provider = "bw", value = "zot/oidc_secret" }
+SNAPOTTER_OIDC_CLIENT = { provider = "bw", value = "snapotter/oidc_client" }
+SNAPOTTER_OIDC_SECRET = { provider = "bw", value = "snapotter/oidc_secret" }
+MATTERMOST_OIDC_CLIENT = { provider = "bw", value = "mattermost/oidc_client" }
+MATTERMOST_OIDC_SECRET = { provider = "bw", value = "mattermost/oidc_secret" }
+WUD_OIDC_CLIENT = { provider = "bw", value = "wud/oidc_client" }
+WUD_OIDC_SECRET = { provider = "bw", value = "wud/oidc_secret" }
+BONFIRE_OIDC_CLIENT = { provider = "bw", value = "bonfire/oidc_client" }
+BONFIRE_OIDC_SECRET = { provider = "bw", value = "bonfire/oidc_secret" }
+OUTLINE_OIDC_CLIENT = { provider = "bw", value = "outline/oidc_client" }
+OUTLINE_OIDC_SECRET = { provider = "bw", value = "outline/oidc_secret" }
+NETBOX_OIDC_CLIENT = { provider = "bw", value = "netbox/oidc_client" }
+NETBOX_OIDC_SECRET = { provider = "bw", value = "netbox/oidc_secret" }
+AFFINE_OIDC_CLIENT = { provider = "bw", value = "affine/oidc_client" }
+AFFINE_OIDC_SECRET = { provider = "bw", value = "affine/oidc_secret" }
+MYDIA_OIDC_CLIENT = { provider = "bw", value = "mydia/oidc_client" }
+MYDIA_OIDC_SECRET = { provider = "bw", value = "mydia/oidc_secret" }
+REITTI_OIDC_CLIENT = { provider = "bw", value = "reitti/oidc_client" }
+REITTI_OIDC_SECRET = { provider = "bw", value = "reitti/oidc_secret" }
+KAN_OIDC_CLIENT = { provider = "bw", value = "kan/oidc_client" }
+KAN_OIDC_SECRET = { provider = "bw", value = "kan/oidc_secret" }
+CHATTO_OIDC_CLIENT = { provider = "bw", value = "chatto/oidc_client" }
+CHATTO_OIDC_SECRET = { provider = "bw", value = "chatto/oidc_secret" }
+HOMELABLE_OIDC_CLIENT = { provider = "bw", value = "homelable/oidc_client" }
+HOMELABLE_OIDC_SECRET = { provider = "bw", value = "homelable/oidc_secret" }
+KURRIER_OIDC_CLIENT = { provider = "bw", value = "kurrier/oidc_client" }
+KURRIER_OIDC_SECRET = { provider = "bw", value = "kurrier/oidc_secret" }
+ALDINE_OIDC_CLIENT = { provider = "bw", value = "aldine/oidc_client" }
+ALDINE_OIDC_SECRET = { provider = "bw", value = "aldine/oidc_secret" }
+GUARDOU_OIDC_CLIENT = { provider = "bw", value = "guardou/oidc_client" }
+GUARDOU_OIDC_SECRET = { provider = "bw", value = "guardou/oidc_secret" }
+FLOWPLAN_OIDC_CLIENT = { provider = "bw", value = "flowplan/oidc_client" }
+FLOWPLAN_OIDC_SECRET = { provider = "bw", value = "flowplan/oidc_secret" }
+TUDUDI_OIDC_CLIENT = { provider = "bw", value = "tududi/oidc_client" }
+TUDUDI_OIDC_SECRET = { provider = "bw", value = "tududi/oidc_secret" }
+OVERTCHAT_OIDC_CLIENT = { provider = "bw", value = "overtchat/oidc_client" }
+OVERTCHAT_OIDC_SECRET = { provider = "bw", value = "overtchat/oidc_secret" }
+STASH_OIDC_CLIENT = { provider = "bw", value = "stash/oidc_client" }
+STASH_OIDC_SECRET = { provider = "bw", value = "stash/oidc_secret" }
+CALRS_OIDC_CLIENT = { provider = "bw", value = "calrs/oidc_client" }
+CALRS_OIDC_SECRET = { provider = "bw", value = "calrs/oidc_secret" }

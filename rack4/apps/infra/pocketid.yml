@@ -1,3 +1,5 @@
+# sudo chown -R 65532:65532 $DATA/pocketid/data
+
 # pocketid passkeys only work with one domain (can't find a way to enable ROR). This instance is public only
 # initial login: https://pocketid.chenn.dev/setup
 

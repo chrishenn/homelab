@@ -1,36 +1,64 @@
 [secrets]
-USER = { provider = "op", value = "op://homelab/chris/username" }
-PASS = { provider = "op", value = "op://homelab/chris/password" }
-PASS_BCRYPT = { provider = "op", value = "op://homelab/chris/password_bcrypt" }
-BASICAUTH = { provider = "op", value = "op://homelab/chris/basic_auth" }
-HTPASSWD = { provider = "op", value = "op://homelab/chris/htpasswd" }
-EMAIL = { provider = "op", value = "op://homelab/chris/email" }
-USER1 = { provider = "op", value = "op://homelab/pangolin/user1" }
+#USER = { provider = "op", value = "op://homelab/chris/username" }
+#PASS = { provider = "op", value = "op://homelab/chris/password" }
+#PASS_BCRYPT = { provider = "op", value = "op://homelab/chris/password_bcrypt" }
+#BASICAUTH = { provider = "op", value = "op://homelab/chris/basic_auth" }
+#HTPASSWD = { provider = "op", value = "op://homelab/chris/htpasswd" }
+#EMAIL = { provider = "op", value = "op://homelab/chris/email" }
+#USER1 = { provider = "op", value = "op://homelab/pangolin/user1" }
+#
+#VPS0_IP = { provider = "op", value = "op://homelab/vps0/ip" }
+#
+#CF_DNS_API_TOKEN = { provider = "op", value = "op://homelab/cloudflare/token" }
+#OP_SERVICE_ACCOUNT_TOKEN = { provider = "op", value = "op://homelab/svc/credential" }
+#GH_USER = { provider = "op", value = "op://homelab/github/username" }
+#GH_PAT = { provider = "op", value = "op://homelab/github/credential" }
+#GH_PAT_PUBLIC = { provider = "op", value = "op://homelab/github/pat_public" }
+#
+#SMTP_HOST = { provider = "op", value = "op://homelab/proton/SMTP_HENNDEV/smtp_host" }
+#SMTP_PORT = { provider = "op", value = "op://homelab/proton/SMTP_HENNDEV/smtp_port" }
+#SMTP_USER = { provider = "op", value = "op://homelab/proton/SMTP_HENNDEV/smtp_user" }
+#SMTP_PASS = { provider = "op", value = "op://homelab/proton/SMTP_HENNDEV/SMTP_PASS" }
+#
+#STALWART_WG_CLIENT_PRIVATE = { provider = "op", value = "op://homelab/stalwart/client_private" }
+#STALWART_WG_CLIENT_PUBLIC = { provider = "op", value = "op://homelab/stalwart/client_public" }
+#STALWART_WG_SERVER_PRIVATE = { provider = "op", value = "op://homelab/stalwart/server_private" }
+#STALWART_WG_SERVER_PUBLIC = { provider = "op", value = "op://homelab/stalwart/server_public" }
+#
+#DOCKERHUB_USER = { provider = "op", value = "op://homelab/dockerhub/username" }
+#DOCKERHUB_PASS = { provider = "op", value = "op://homelab/dockerhub/password" }
+#DOCKERHUB_AUTH = { provider = "op", value = "op://homelab/dockerhub/basic_auth" }
+#
+#FORGEJO_USER = { provider = "op", value = "op://homelab/forgejo/username" }
+#FORGEJO_PASS = { provider = "op", value = "op://homelab/forgejo/password" }
+#
+#MAXMIND_KEY = { provider = "op", value = "op://homelab/maxmind/license" }
+#MAXMIND_ACCOUNT = { provider = "op", value = "op://homelab/maxmind/account_id" }
 
-VPS0_IP = { provider = "op", value = "op://homelab/vps0/ip" }
-
-CF_DNS_API_TOKEN = { provider = "op", value = "op://homelab/cloudflare/token" }
-OP_SERVICE_ACCOUNT_TOKEN = { provider = "op", value = "op://homelab/svc/credential" }
-GH_USER = { provider = "op", value = "op://homelab/github/username" }
-GH_PAT = { provider = "op", value = "op://homelab/github/credential" }
-GH_PAT_PUBLIC = { provider = "op", value = "op://homelab/github/pat_public" }
-
-SMTP_HOST = { provider = "op", value = "op://homelab/proton/SMTP_HENNDEV/smtp_host" }
-SMTP_PORT = { provider = "op", value = "op://homelab/proton/SMTP_HENNDEV/smtp_port" }
-SMTP_USER = { provider = "op", value = "op://homelab/proton/SMTP_HENNDEV/smtp_user" }
-SMTP_PASS = { provider = "op", value = "op://homelab/proton/SMTP_HENNDEV/SMTP_PASS" }
-
-STALWART_WG_CLIENT_PRIVATE = { provider = "op", value = "op://homelab/stalwart/client_private" }
-STALWART_WG_CLIENT_PUBLIC = { provider = "op", value = "op://homelab/stalwart/client_public" }
-STALWART_WG_SERVER_PRIVATE = { provider = "op", value = "op://homelab/stalwart/server_private" }
-STALWART_WG_SERVER_PUBLIC = { provider = "op", value = "op://homelab/stalwart/server_public" }
-
-DOCKERHUB_USER = { provider = "op", value = "op://homelab/dockerhub/username" }
-DOCKERHUB_PASS = { provider = "op", value = "op://homelab/dockerhub/password" }
-DOCKERHUB_AUTH = { provider = "op", value = "op://homelab/dockerhub/basic_auth" }
-
-FORGEJO_USER = { provider = "op", value = "op://homelab/forgejo/username" }
-FORGEJO_PASS = { provider = "op", value = "op://homelab/forgejo/password" }
-
-MAXMIND_KEY = { provider = "op", value = "op://homelab/maxmind/license" }
-MAXMIND_ACCOUNT = { provider = "op", value = "op://homelab/maxmind/account_id" }
+USER= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBXYXNWckdoNGM3WURnT3V6ZE9IVGw2Q05NNktCSkNWWUZDU2hYU3UwWUFNCmxHdmU2S1FZaFZqWm1Nd2pKVDJiQnhHSmV6WjlRM2UvS1lnalJRaDE4MGcKLT4gRyw7ZEEtZ3JlYXNlIGQhYnInT0kgNgpjRTk0OVhvdkhTYi9TVElpZXE5dU8xbmcxZDlpM3RVR29aelcvemxqN0o1dC9kSGg2T2RIdzltQ2U0ZU9ZL2pECmcxUUtIeCthCi0tLSBnbzBDTHlIbWxFdVU3Tnd0a0JGcEVWTytSc0dobENlays3SUpzc2tUSDdnChXPs5eyb0CSsrgziJ61DWHZRntkOWvxgI7XtSsWBegEwZhd4UQ=" }
+PASS= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBnZmlmMGp3bksyU0NSeVRlWE5SdHVDeHgwOVFicGx5c1dnNW9aelBvM1RrClJSc2dhRGVHTy9NUUc2d3Q1dytkV1U1YWFqdmdEaXQ3U2w3QVh6TWVWdXcKLT4gNmElQS8tZ3JlYXNlIDV0CjdqdlhCbFl1YmxwS05tcUVOaU51RTk0MDZFekZYN2d4clZRNHVnS2o1QQotLS0gNUVHcTdjdGFDNytyWW10bXVNcFBWL3RyMzJiTE1JU2RTMW0yUlhyZU83UQq2J5Kf05vg0cpgecDEQcSomKG+G+12ihvm8gTdMgXBQn+3lyrpRxs4Wxb1BQ==" }
+PASS_BCRYPT= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSA5VGR2a0RGY25yMG1uTnFqT3JKcHMzZTdFUDQ1TGRPbjE0cERubU94REJvCnF2QXdIQjFWK3Zld2o4ZkltMmMrMU5MZjZ2TVlYRU84M2VIbHlTUVlWM1EKLT4gNWVrckkleF4tZ3JlYXNlIHM8QEZcQCBWZSxneH1TSgpBRkFwY2VRaHJqbkF1VmFNbTJ1dFlmekZuYnhIcE9YQVhtWWFHVnVIRk1kUHVabE82RlpUREViOTdkaDdPSWtiClRKL3Y4dG5ZTDE1b0RqQW1VeXNxcGhXR0dZVjRsenhFdUhNUXllRmluZzlRCi0tLSBtQ1JZaVh3RG9URVVqdFFCc1pCSVYvUzN4dDJ0MnlFRkNtS1FwTlArRTJNClbBp43aGBWOcmKADzQ6hBelUOiSPjjvzIHkr7ptM9Kx2vrF1q9RsodIj7CTUoS3seGzJ6HsLkFO+oOZ/sL1HdvVQPHtE/H9bW6oTC+b+u46ClBs5ZyA1enyJZ3s" }
+BASICAUTH= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBOek9mTTlqNnJzclJBakY2TVRXbXdMd0swZ2pMbUNCaXpEU1duNm5JQjBrCm9LN1c4SkxCNWdVY1g3d01wMkxHaDhENFA0akxqbkFpMHkrU29UbjBGNXcKLT4gWS5vc1JvaiEtZ3JlYXNlCnE5aDQyK3JhaVpQZnhxR1pOTEdTdTZ3UE0yOTJhT3A1VDkzaHdWeDVNMWNoVlUvTkRGUEV6MVd5dVoxWTY1TkUKZmd2ZEk2c1FBcXlMcVhoL3lnUWlqMG1tZ0hXaHNyUHViUVkKLS0tIEtIRjYzaUswZXE5WUR2alBLSk56VGsvOS9qdzRHdXU5UDhOQWRkc2JJTWMKMNEowQ7fltCsxYX47+o0gDwZYM8K33CnUXHctuLoKi3CWCypXw2p1KZ1lbTUygCpGTzUHTFkFV8=" }
+HTPASSWD= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBVMEZvOU82QThrU01nVUdncFRWMVRuZzNPdnlVNGgzTFpKSGJFQXg5U0hJCmR6dlFSSzVUSk12QllKK1FKRW53NHJYSXladHlldjY2OTFJQUxZZ2kyUlkKLT4gNG5bPy1ncmVhc2UgPnVsCmpPcTV0V1dRV2VHK29XRU5uWS9jSTIrVk9SNTFuN1pBTktvaVd4WUM1UldkaUtvCi0tLSA0MVVjL0V6eGJJaGFDRndsejdTMVhGV1VaUFhkdWpyQTR5c0l3QmVlVzFvCmIgvvuTsFhJKgfqYOoRwA4VYWw8SagdM28Mpa+qPmmjq8BVeEPmS5QeFk/Hpw043x0YJX6C9vIdNZqvjmcaKwydCedEzMTF+nlIPo4DJqYsdBcAOA0JpPcXLhd3xqhssHlK" }
+EMAIL= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSB5SU9WbENMOUFyalNhMGtoKysvdjMxRC95N1A3TXZ3N09IKzMxKzhDTzNNCnplYmE1SWMxd3BORlNDY0g4UWczb09BZ2dKbHkxM0t5Q1d1THdCTXd0Z1EKLT4gdC1ncmVhc2UgcHIKNk9xb2grVHpBQzVhbW5PWUZkMDVPVmhkZUkwCi0tLSBXZDBkcTlPRjlIVlZRQWtaU0VFTTdhbFFkRC82WGtlVkVUL3JuanFiZnFrCrZQod4Djn2Emuht1Zgjvvi1xNNJILdBUr5xgDzUEVaCyKNmIaV1QdpdvAFUk889SddltTWnLfzO/6fqEX0=" }
+USER1= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSB1Rmhwd3BDUi9LVmxESnhIcTNXSk1Bd1MzdXJYZy8yMVhGd0dpNjY4c1hRCjUrUWFiQzJiRHlmY3dlb0gyb2NoZFR0QXVoMmQ3ZkJRV3BzU3hmL0V4amMKLT4gVEo4YC1ncmVhc2UgVzNAYCd3KCAoWCBzbl9gCgotLS0gelMvcVNIVmE1MUJzYWV4bW5tSWZsdUsxMGdWY0JpSnBMTzhQelhKRjA5SQpcdolTtXfwoFzprcvtubkqWYd+9zl8SBBIRpyw0eXYogS7twWfkZxOqXYLmSHFNNZbZl4IyrU=" }
+VPS0_IP= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBQK2FRUUxIb2tVZ0hKQjNSN0FybDRDek1wTndremc4MVo2djJoMnVFK0FjCnRrekgvM29zWkhMRzBrTFJvdmxmU0pPSjVVdWZ2MjNsOERzR0tqM0lSWVkKLT4gbGBpLCdHOC1ncmVhc2UgMlBRIGggezQmKDdMImQKVjBMWEZSL1FuemdRRTdNRHN1eHk0KzE1Z0ZRbjVDUmdKVjIyUVNBZAotLS0gMVhFaHlCNjlSdUs4dnNTbUxOVm83b1hqQTRKQ042YlJ3Y1NxVTNYcDQ2RQq9qd6/fmULkVVMaF1zV4CAMJBDaEBXYmS53RVxkDi550gvR1zOhzi+3gIw" }
+CF_DNS_API_TOKEN= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBRY2orTHdmMEkzMGxxazlQM3hHbEE3b1Z4Qk9nb0ozSWNobWhGb3RwN3lzClZJQS94STBOVnFWNzE5dlB1L1ZyOGxFc3NYb09Ib2NQTmlGUmFacDF3S00KLT4gLjpUVV5GLWdyZWFzZSBJc2kgZ0o2TiBnMXM+RXw9TwoyWG1kRnFSVzR5RjRHMkJZUzlEK3dGS3dka2JqdVBwZmRIOVFGeTM1TW9mRjc5bjlCMStxMHdDODcwYmg1d3RGCjJsaWxQcVpCVGJpblJURE8KLS0tIENFNkIxenBLZSt2dUxvWjA5TmthOHEzcFdWbHNiTDlXTmxYbUFMMk5IaXcK4VyArSkfQls0GTNQJVXN2PDCsy3qyXuPHfHzD4VvuIOe5OaSqj7vegg7MLKG2Ho97DrEsl3ekXHmnlAEHT2XYor22e125kVK" }
+GH_USER= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBodXQxNldGNktCSFQrYXQwMUtPVmFuTTFNdFQxU1ZwT3JOODAzRkZVcVgwCmlBbFNOYm4yamRIWmpqZnB5ZTBaN0dXL1NjQlZvdjl5UDIzbHZxZFNldDgKLT4gaVVeWW03LWdyZWFzZSBSQ3RBej8scwpualBWNWNHMnhFU0ZqcjhqZnZFV0NTOXpFeWpZNWNvUVAxNGJpK1cvUHN6K2o1VHp5RFhCNXYrN3VTV09XbjRWCmZPVHlaTlI1UG40OFR0NTlwS3BOd0pjcVllYWU3T1ovZXdiR0FGSlFzNkRVWVdLUHpVcVkweWwveUEKLS0tIDcvbnR3S3hGdWh4elpYY0g3YnZDc3VydkZ2RGNyUGFQSmtzdW1rdWtEL00KVnF7gkDDK6hyxeza+zaud16h8/U3+qWr0GWZnUGufspG5TlElU6s3YE=" }
+GH_PAT= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBwYU1oOTFFWFplUEtEMDQwR0dFTlJTaVBxV0hRRXQ4T25OeVZ2ZnZ5eUM4CkdVZFFramZXaXYvYWhhandaZDVrdWJzbUVjc1JyK2lpR0xUK0pRMllPN0UKLT4gVjwrQ3lwLWdyZWFzZSA7UgpPZEdmV1d4dDFZSStNVVNjWmY2UFk4TCtmWHZpcVgxbGJyVTRtQXMzMzdWZgotLS0gUHpOdGVQWkVLS0drZDBWU1RLdzdmZ05Qa3pTVm5Qb3dleGx6WS9OR3NWSQpzEA4kkhLUl6WnrymQK0Lz0zknJOH6zsEHwh+5KDFSLeNI5T20+QJhrBpZwkY1o9/ZVkSqWi/F1vnuyyWTPCzNeSuLL89Sk6w=" }
+GH_PAT_PUBLIC= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBWUnU1empKN3VsVzJremJ6N1JBMEJiWTlNbGdJaEs3b1dnajlLalRtNUhjCjRIK1Z0K1JIZTRURml6Wmxob2d1UFpjbDFlVENFSkFGbVg2VWlYQ3BMQzQKLT4gQHctZ3JlYXNlIGRXPHZFIEpUdih2W20gQW9nVmFIIFxhbHZFYQpDR2ZQd2F3TnZTUk9EKzd2Ci0tLSB5MTZ6NmxGYnNxekJ0MFM3aDNncTdUU1ZwenFkMDNVb0kyd3BBMzM4dXZjChnF7lSPs2Ato5UGWLTNFXRC5lRYWzsEkmeBREGOK19eYx9lLj1EQX2+zdRxf9jOcynjpQ6+5VVzlvv/vyM6MXnmvSEJh3GHTor6kUkziWJSsn5EqCCkv046k/nGIv7gzG2Wl35qWpHipJjVr+psg2gPEReQDkuY0ZR0my8d" }
+SMTP_HOST= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBKQk9XR3QzTDBYYlBubXFVRTZSWC9nT0s2Z2d0MkdZcWRTTEttMGg3SlFrCmtDTkcvMTJYT1FuT2cxS3ptT0NrNnBnaUUrY21SWldYYVpQM29qOHdBdFEKLT4gfGA/Qkc3ZS1ncmVhc2UgUUldIHxVbGwhYy8KUzl2TUFYYmZEUjdlVUpEbGNWVGVPdm1VZENRR3JXNzVWU1RWRncKLS0tIC9rTHg2eDNmZHZOOU1UL0tKeHZBRzZ5b3FBbzg2TFA2M2hNc3ZGSzRYSzAKu9ci7JoNqQYd+XyKmJKT2GyLv6Srsv5BmOKmIAqEVUBbm3/NXBOIpSTRqlh8hqHS15s=" }
+SMTP_PORT= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSAxMTJRQllyRFZXTklrbStnZHBuZVptODJJeUpiMElVb1pUa2I1NDgvTDM0CkRCdGlVdlhTeFBDclhyMVAyTEN0eGNWeEVHeDBWUWRoN1pNdVZtNVhGdGsKLT4gXFcvMnMpLWdyZWFzZSBtLW5NVyBpaz4qck8nfiBjU1Y3ZGNyCkYwU2F2aFYvdjFQWkhpSjZvQnRNZ2hGTGhQSG1KdUJ1Y2RQWG05dHZ3ZDRrcUUyYlNYOEU0OWFyS1BqMUp0blEKMFYwSlpSTmFqVHVvUWtPTFZQOFl6TnRkCi0tLSA5RUs3RE85bUdwZHpzVHlZYWQzbXBJV0ZMM1RvRFY2T2gyRHdKN2plZU9NCuknk+1C8kepNsPpzVsiR2UXHzRKkBOs6J2BsNfIpS1gE3Sq" }
+SMTP_USER= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBqbzJYd2lyS1FXWXZZMGc4NElnOEpKNGpUdUVoUzFicGU4L1ByckJ2RjI0CkEyeXdCMU5hTjcrV2dMSEpxUVZHbnFpemxyZjVUS0VtR0ZOU1paT2xhTkEKLT4gbi5cXU05X0otZ3JlYXNlID9zRExIRz0KREYrTE9PQzNHenlydGlYVTNnVFRLcEZhU096QXVSM2VMQ3RhNytXaVdBRTlrMGhDYXVEOXRuVUdVczhSdlEKLS0tIFArYkhkdHhURmNpMzVGMFV1V1dZR0tPOTNtRlRWWERyOTVwTzZPSG5pZlUKdMif+nR2NQ8QHHR/JqCx4UpShJc4G6rGZScE5VVeDfAodce3jqYn3aOpuSqzyg==" }
+SMTP_PASS= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBmM0ZoZVczRERMZXdLTVJSQVpab3NZQWZDSzdHZ3BnTkhxQS9WYUpqdDBNCmQ3M1M5MCs1cTZaNjQyclU0STZjblpLT0huVlNVVmNDKzAyTEJaenJPc1kKLT4gWUxdKnEwLWdyZWFzZQpPbm54K0syeHRZZ2JrUG50NXQybmJIUWlVOHIwbW4zK2VXbHJKYnYraElTQldRQkZncCttbFdEeThMeFdKQQotLS0gVlN3WTNkTHNrRExGeFhYOUpkZzFYY0dac1liSVBMemdVZEdJVnBGUEt6SQpbQAbuTAzq3fq0oIn0H7f4hRXk8I1oFRVRhzuesoZNbvLejLblDFSLjWSZKxDtxoA=" }
+STALWART_WG_CLIENT_PRIVATE= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBhRXhwU2NZdUxaMER1b2VQeUorRWhodTRNKy9xNTNybTVURUpEYmJWbmpRCnJKNmR5R1ozOUFRTmJHeWFMYnVJUnpETjRBQVNvcU1mWFlKdDhyb2o5d1EKLT4gNGF1aVBlai1ncmVhc2UgeXBtUy4KK3VlK3pJNnBoekxhdm53OVZrWmtPeHdzcHpyd1dwaDhWRmZWcWp6aWtGTzY1M2dzT2RKeUR5bWJCTll4MG5RZwoKLS0tIFg3eldZeTlYOEV6V2d2Mm9DYS9sZGNYOFdQSXBQNktoTVBBQjVpWXN4Q0EKX7QmILn26olT05cqwjlrgKvdApMATTHmmQ+TFS7iD5BSqwI1LzR93BMcYvUebP0zdu3SWeTZh86LA//dwnNpkC1Kf0HWThZZTDrNrg==" }
+STALWART_WG_CLIENT_PUBLIC= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBpMzQrMkUraVMrNWkwelNHWkprNFdsaHBqY0ZxWmFWbzI1WGg4OEdBL3o4Cll6QlF6SVZPRDNMUVFpb2tpbXd2WWNNTzdrV2xoMkllZ1lVdTZ4QjVBY1UKLT4gTUBEUHZtezgtZ3JlYXNlIDBIPSd6XXwKaUg3ZmFxTi94ZFp5VUJ3bDl3WVZyeldRd1JIeGl4aTlRSkFlelBSM2Q5M2JNbkNJOFpBdGRxdzJGckgydDlnMgpzZwotLS0gWTBncmZXVGM5MUNGWm9odGRZdFhrd2RMZGxWNEpaVEFaVE5OT0YzYmJtRQou0FMiXLLgiS86QbfTV7V9dHse1cHt/+8y84toXuzXYCAgkTx4kpsA6G+TV0HMijpJ0gdz4AUpVnKBVpaeOw/TX+RytYJDKVPuOrOT" }
+STALWART_WG_SERVER_PRIVATE= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBZMDV4RE9sYWJpY2pwT1VaWGdycUQ3Nk5hdnBMMmRaN215QmJwNjlDajAwCnExcmFDeEh6Tkg5RStqMlQ1eGY0aHNKWmVwZ3pzWnpFZHlHZ08yY3pDaFUKLT4gIyhKPkg8Ty1ncmVhc2UgQT9OQ3p0QyB7VGckRz8KU1RVCi0tLSBYS0E1Ni9DSTVnblhYbDlrMFY1NzZsbE9nNEdUa1J5RGh2aDg5cGxIb0pjCuImo8VGdjZ6E7N8kedhrEL5GMZ1M5Joa0/KZGiNZHvGbGDR+2MtHBvMJJruxbZ6+NRo6Gdj5UibiK8bwQvN9gxOV+XNxu3iwFovCVLP" }
+STALWART_WG_SERVER_PUBLIC= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBOM0NzQzJBNWhVZ0c0cklPcDc3N0hGRlBuMzgwaGNTTnJSckd0QnR2aG53CjV2VzB2bTY4UHVYMGNucCtJVldQQ0VuVFRzbkZXZHlIZ1d2aS9pUFFBT3cKLT4gbV8/ZC1ncmVhc2UgKCg4Rl0uXHkgIjw7dDRyVQpaMzVHYVBNdVNKbzhQOHNlcUtPYlFLSysvUjZwWlExblhCTGxvMk94cXVvRldDQXduQQotLS0gc2NlZXRBU0xUYU1CdEZ0VTd4MVdDOUdIbHFDVXcwM2VkcXJmeUcwTVZZcwoiuVkpvXOAXJkXDYXVwHx4Yqlpd9ggHC8oq+0dx/RaRVFcuQ0p8pso4qP4k1fyUha/CwjV+DgUxFh+6h9dk3GzuDw9Ah0D6AZgd6oa" }
+DOCKERHUB_USER= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBYU3pYN3NXcWY3bTZRcFJRRWdmZFRPcjdGcSsxRjhUWjVVTXZIeitDYUJNCmNwN29OaC9QQnptbmlGYWJMOTY0dzhXS1g2Tm9RQnF6YktwaEtVSThmeHMKLT4gLkQtZ3JlYXNlCjRTKzdla1M4QTcyR2tFTlpGS1dhYWhQNEs2UXJkbWpLWkZURWhmVnMyR0VaWFNwQnlQSVRnUDZuQWRTKzlhZHkKcUFnelMrMmtoQkU2Z0o4eEMzOAotLS0gL0tYQXYwQlJpUS84N1Z4N3VzamRyTldGY1lIL3l0WngxVGJtMGRsQlgvNArPrpM+jzC/SHuu5InPxBKZBPo/rt2FyxW/MR0x3MvBywt6TJoDF78IWjdFNmA=" }
+DOCKERHUB_PASS= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBvNklmc0dqSENrVXJicDFPTXNha2l0SXZoU1N1Zitobktta2syTTRiVTNFClVzSzZjOGlIMENHeGxIQUFRZEJEMGFsZWFMOER4NUNzWFBESHBtRTdSZUkKLT4gKnhlKi1ncmVhc2UgQkloID91Y2FySSEgRWNCOGIKeUdmTGppWFJVVEJPNTdIUDhGb2M5Q25ua01JbTRwaUlPbndBeStudGd5U3F0eS9nellkMThscjNZRG1jTTdEQQpaR1ZYdGJFCi0tLSBidkpuSVQzRGorZWNySFRkTHhQY2JPVVFwbDdWSEZTN1EwbUFEQVhUTVRFCiv/UrogQIDFGVubfv2UXltUCWI7l03CxniQPLsTqVKl3xd39yUFMaJaxWDwTYpFFgiO/irATRQwstEeE7ymLs+4qRBwGQyZXq5llr4rBVq2+6dN8tOGwcXYiMwtoeN4jw==" }
+DOCKERHUB_AUTH= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBKZmR6N284UlVyWDhIYWdzTlV3V0ZIU1RrWEQvZmx3OHd3eUNjalRVN0NVCklGaG55aG9XL0wwd2xLQzNaem5ET1FDYmRwWldna2kwSllQa3NwR082eWsKLT4gI3JnTS1ncmVhc2UgJ0s/ViBvT1spfEwxaSBPPHJYO0JDIDdaU0wKMGFCQXVMVHphRmsKLS0tIEh1em5PNFk0QlJlQktBeGRRQVlsL3lGUjVqR2hPcDVpQys2TC90bUpWc0EKH95DVzrWo6xFfXCqNkNVi6q9m3a4lo213x7oaz/W+UKbZzUdJxJ6iyjingCndEskwREe4RDp761VFgaGgoimUi+qJVpFdYTRm37cUv0ToytHKRrbR/MVZXw0TGzM2CWgDSiSq4yM6lL6eE4AuXxBEgRLfKsju3BjBpJQoCW1Nvll01RFKYQIDOE=" }
+FORGEJO_USER= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBRWFluMlQ2ZUFHbzR4djg1QjhnS05Fbzd2ODVDMFBIL3d2dFNJSEtrdEZjCkVKMmVVdjE1dkIyN2xQZ3RpdUZWVHU4SkFWemc5RlgvWnNlZnBMdDFJMEEKLT4gKG1eZi1ncmVhc2UKdUpvNCtvemNQVDlTTFIrQjNSMnBTK2tUVFpYVHJQaDNnNkEzYnZkT3dHYXloamtoQ0tUNDVkYU1xa1dMCi0tLSBqc3dTdFM4K3RXYWJWTjNkWXlweHpnT3hxTGg2ZkFsRjhOUEhtY0JzWXRJChT0uPBpzVkoOCl4GOl9xAeFdVyiwfFDdYUM7U0Nv0XVA40LRJ4=" }
+FORGEJO_PASS= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBldndVT3pLZXNXU1NwaER5TWRaTDhqRlV4M1NjblRpZDhpMDgvalVWVEdNCjMzT29CeHhScFBZMEFSVkpGc0NJL2dobHl0UkVuUk9SVjAybGYxQ2lVYjgKLT4gJ1woL1RmLWdyZWFzZSB0RlFeICcgdiw1CmwvRmh6NkJ0WEx2b2JVVW1HV2FWOHVHNzV4amQ1Zkt3R1U0Vi9meWpCVEpLQnFzVEFHa2g0bmtNcTZJSExmVTYKM3I5TlBSRzlBa1ZhM3VkM21abFZYV3FrUno2N0xTRGNHTnB0RHo3ZVBCYStwZVRoRlJBCi0tLSBCaVlwQ01KTUdvMXlicVdEUEJxTDFwbTlDMC9Sd0YzbC8wWXdBZVkxTzU0CghYJ3wj56tPDTHljS5YFQpOERVT6UIbOIdfQPefdpWFQxiALsZUMyh11qSV" }
+MAXMIND_KEY= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBMdFQyeGYxUE1MVDlabk82dDd3VW9aZE1PZjBQWDYyU3dCd1BMYVlBWkQ4ClJJMWc2a2JRMzFwRFhqeHZDaWhtQnh1NHpZWmJveXlzVDRHWXhBeXYvc28KLT4gPlwtZ3JlYXNlCnd5WjRNaWVhNEpxa29wV3p5a2N5a2xGNVlZeTVLUWpRb2JUOWEwSHFJSGxTSHN0Zm1LRTF6UlcyRmw2TG1VOWQKCi0tLSB0TlVDMlRBSkpWT2ttenhnVEFkNVd3TjloOFQ2NEc4SDE3RFUzaTZWMVUwCkHSLKs9VZT9mCvk/cA8uT+6Zv4T1NpFOa6etyRR74oOvHUsDaGX/vwva3EAtdIV+vJJR0z1bHFTMeF6zle5AIa6gvKrxhAnMg==" }
+MAXMIND_ACCOUNT= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IEhQWmRqQSBqOXVXWm9VZXEvRUVwRG1HZ2RlQlBvdCs2ZGR1T3NrTHU0Ym1wTjQzdlRZClBqNTRjNzFxSTA3V1NFenUyVDh4ZkUzYzRyWUt3NmUvNGdtUDNMeVRlZXcKLT4gInstZ3JlYXNlIDIgTTlwUCBZaTVFaiwKY2ZoZzNycm5UZS9oUFhRZ3BQT0NnZU1LeElCL1BFSEp6R0xDQkdXSW9CbThJSVpGbnhxVHRvcjFDUkFkWXZkZAoKLS0tIHdMRzJPbi9JeDhzbU02bW93MDZheGlKVmlMd1JtMGhWcHVaTEoxUFl6ajQKcgpF1BCMgtYTstKrUVnKJF6dcyWiK7RpwAiCyjRewzeewT22B52k" }

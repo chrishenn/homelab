@@ -1,0 +1,16 @@
+{
+  "global_environment_environment": {
+    "region": "Self-hosted",
+    "urls": {
+      "base": "https://warden.chenn.dev",
+      "api": null,
+      "identity": null,
+      "webVault": null,
+      "icons": null,
+      "notifications": null,
+      "events": null,
+      "keyConnector": null,
+      "send": null
+    }
+  }
+}

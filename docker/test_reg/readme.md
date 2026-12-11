@@ -10,7 +10,7 @@ git push -u origin main
 
 # create repo with berg cli (note that I can't get create+push to work in the one command)
 export BERG_BASE_URL=forgejo.henn.dev
-berg auth login --token $(op read "op://homelab/forgejo/pat")
+berg auth login --token ${FORGEJO_TOKEN}
 
 repo=$(basename $PWD)
 berg repo create --default-branch main -p private -n $repo -d $repo
@@ -62,7 +62,7 @@ forgejo cli (too old to use)
 ```bash
 # using fj cli (NOTE: libgit2 version is too old [unsupported extension name extensions.refstorage])
 # git config --unset-all extensions.refstorage
-# fj -H forgejo.henn.dev auth add-key chris $(op read "op://homelab/forgejo/pat")
+# fj -H forgejo.henn.dev auth add-key chris ${FORGEJO_TOKEN}
 # fj -H forgejo.henn.dev repo create --private --push --ssh true $(basename $PWD)
 
 # "create on push" is enabled
