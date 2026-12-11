@@ -1,3 +1,6 @@
+# NOTE: huge bug in lancache_manager:1.10.7 makes it unusable
+# call GET to url/api/system/config takes ~55s to respond, timing out browser at login page
+# NOTE: lancache_manager:1.10.6 cannot use the prefill daemons, and there's no override - that's broken for now
 ---
 services:
   lancache:
@@ -25,34 +28,37 @@ services:
   # one-time print of admin api key is also in the docker log
   lancache_manager:
     profiles: [lancache]
-    image: ghcr.io/regix1/lancache-manager:latest
+    image: ghcr.io/regix1/lancache-manager:1.10.6
     container_name: lancache_manager
     restart: unless-stopped
+    environment:
+      PUID: 0
+      PGID: 0
+      TZ: $TZ
+      POSTGRES_PASSWORD: ${LANCACHE_DB}
+
+      Prefill__NetworkMode: host
+      Prefill__LancacheIp: ${LANCACHE_IP}
+      Prefill__LancacheDnsIp: ${SVC_IP}
+      LanCache__CachePath: /cache/cache
+      LanCache__LogPath: /logs/access.log
+
+      Security__AllowedOrigins: https://lancache.chenn.dev
+      Security__KnownProxyNetworks: $NEWT_SUBNET,$VPS0_IP/24
+      Security__ForceSecureCookies: true
+
+      #      Security__SignInMode: Oidc
+      #      Security__Oidc__Authority: ${OIDC}
+      #      Security__Oidc__ClientId: ${LANCACHE_OIDC_CLIENT}
+      #      Security__Oidc__ClientSecret: ${LANCACHE_OIDC_SECRET}
+      #      Security__Oidc__DisplayName: Pocket ID
+      #      Security__Oidc__OwnerSubject: ${POCKETID_CHRIS_SUB}
+      #      Security__Oidc__OwnerIssuer: ${OIDC}
     volumes:
       - $DATA/lancache_manager/data:/data
       - $DATA/lancache/cache:/cache
       - $DATA/lancache/logs:/logs
       - /var/run/docker.sock:/var/run/docker.sock
-    environment:
-      PUID: 0
-      PGID: 0
-      TZ: $TZ
-      LanCache__LogPath: /logs/access.log
-      LanCache__CachePath: /cache/cache
-      Optimizations__EnableGarbageCollectionManagement: true
-
-      Prefill__NetworkMode: host
-      Prefill__LancacheIp: ${LANCACHE_IP}
-      Prefill__LancacheDnsIp: ${SVC_IP}
-
-      POSTGRES_MODE: embedded
-      POSTGRES_USER: lancache
-      POSTGRES_PASSWORD: ${LANCACHE_DB}
-
-      Security__EnableAuthentication: true
-      Security__RequireAuthForMetrics: false
-      Security__GuestSessionDurationHours: 6
-      Security__AllowedOrigins: https://lancache.chenn.dev
     networks: [newt]
     labels:
       homepage.group: Infra
