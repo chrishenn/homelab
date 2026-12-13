@@ -1,3 +1,4 @@
+# works. just turned it off to free up some ports
 ---
 services:
   miro:

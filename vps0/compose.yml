@@ -2,5 +2,5 @@
 include:
   - apps/beszel.yml
   - apps/rustdesk.yml
-  - apps/wg.yml
+  #  - apps/wg.yml
   - apps/pangolin.yml
