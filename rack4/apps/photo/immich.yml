@@ -1,6 +1,7 @@
 ---
 x-immich_env: &immich_env
   TZ: $TZ
+  MACHINE_LEARNING_MODEL_REVISION: v2
   IMMICH_MACHINE_LEARNING_URL: http://immich_ml:3003
   REDIS_HOSTNAME: immich_redis
   DB_HOSTNAME: immich_db

@@ -75,7 +75,6 @@ include:
   - apps/dev_slack/campfire.yml
   #  - apps/dev_slack/zulip.yml
 
-  - apps/discord/miro.yml
   - apps/discord/owncast.yml
   - apps/discord/fluxer.yml
   #  - apps/discord/chatto.yml
