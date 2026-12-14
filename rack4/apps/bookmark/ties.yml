@@ -14,7 +14,7 @@ services:
       ADMIN_PASSWORD: ${PASS}
     networks: [ties, newt]
     labels:
-      homepage.group: General Media
+      homepage.group: Bookmarks
       homepage.name: Ties
       homepage.icon: https://icons.chenn.dev/ties-link-sharing.svg
       homepage.href: https://ties.chenn.dev

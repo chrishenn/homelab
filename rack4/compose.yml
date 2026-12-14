@@ -24,6 +24,11 @@ include:
   - apps/book/readmeabook.yml
   - apps/book/chaptarr.yml
 
+  - apps/bookmark/choto.yml
+  - apps/bookmark/linkding.yml
+  - apps/bookmark/ties.yml
+  # - apps/bookmark/shlink.yml
+
   - apps/calendar/musubi.yml
   - apps/calendar/silentsuite.yml
   - apps/calendar/calich.yml
@@ -50,6 +55,10 @@ include:
   - apps/dev/scanopy.yml
   - apps/dev/ghstat.yml
   - apps/dev/wekan.yml
+  - apps/dev/fcaptcha.yml
+  - apps/dev/n8n.yml
+  # - apps/dev/netbox.yml
+  # - apps/dev/kestra.yml
 
   - apps/dev_project/affine.yml
   - apps/dev_project/appflowy.yml
@@ -75,7 +84,7 @@ include:
   - apps/dev_slack/campfire.yml
   #  - apps/dev_slack/zulip.yml
 
-  - apps/discord/owncast.yml
+  - apps/media/owncast.yml
   - apps/discord/fluxer.yml
   #  - apps/discord/chatto.yml
   #  - apps/discord/vocechat.yml
@@ -129,13 +138,13 @@ include:
   - apps/job/ops.yml
   - apps/job/resume.yml
   - apps/job/littlelink.yml
+  - apps/job/calrs.yml
 
   - apps/media/archive.yml
   - apps/media/ghost.yml
   - apps/media/metube.yml
   - apps/media/minuspod.yml
   - apps/media/opencut.yml
-  - apps/media/ties.yml
   - apps/media/ytp.yml
   - apps/media/orcah.yml
   - apps/media/flyprint.yml
@@ -196,15 +205,10 @@ include:
   - apps/tool/airtrail.yml
   - apps/tool/dumb.yml
   - apps/tool/fileflow.yml
-  - apps/tool/linkding.yml
-  - apps/tool/n8n.yml
+
   - apps/tool/openspeedtest.yml
   - apps/tool/13foot.yml
   - apps/tool/rally.yml
   - apps/tool/sure.yml
   - apps/tool/warden.yml
-  - apps/tool/calrs.yml
-  - apps/tool/fcaptcha.yml
-#  - apps/tool/netbox.yml
-#  - apps/tool/kestra.yml
-#  - apps/tool/shlink.yml
+

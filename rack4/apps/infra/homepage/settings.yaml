@@ -45,6 +45,10 @@ layout:
     style: row
     columns: 5
     tab: Media
+  Bookmarks:
+    style: row
+    columns: 5
+    tab: Media
   Calendar:
     style: row
     columns: 5

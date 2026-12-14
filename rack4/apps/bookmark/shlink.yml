@@ -12,7 +12,7 @@ services:
       SHLINK_SERVER_API_KEY: ${SHLINK_API_KEY}
     networks: [shlink, newt]
     labels:
-      homepage.group: General Tools
+      homepage.group: Bookmarks
       homepage.name: Shlink
       homepage.icon: https://icons.chenn.dev/shlink.svg
       homepage.href: https://shlink.chenn.dev

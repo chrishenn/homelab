@@ -1,0 +1,57 @@
+---
+services:
+  choto:
+    profiles: [choto]
+    image: sintan1729/chhoto-url:alpine
+    container_name: choto
+    restart: unless-stopped
+    tty: true
+    environment:
+      CHHOTO_SITE_URL: https://choto.chenn.dev
+      CHHOTO_PASSWORD: ${CHOTO_PASS}
+      CHHOTO_EXIT_ON_NO_AUTH: true
+      CHHOTO_OIDC_ISSUER_URL: ${OIDC}
+      CHHOTO_OIDC_CLIENT_ID: ${CHOTO_OIDC_CLIENT}
+      CHHOTO_OIDC_CLIENT_SECRET: ${CHOTO_OIDC_SECRET}
+      CHHOTO_OIDC_CUSTOM_CLAIM:
+      CHHOTO_OIDC_EXTRA_ORIGINS: 
+      CHHOTO_API_KEY: ${CHOTO_API}
+      CHHOTO_REDIRECT_METHOD: TEMPORARY
+      CHHOTO_SLUG_STYLE: Pair
+      CHHOTO_SLUG_LENGTH: 8
+      CHHOTO_TRY_LONGER_SLUG: True
+      CHHOTO_ALLOW_CAPITAL_LETTERS: False
+      CHHOTO_PUBLIC_MODE: Disable
+      CHHOTO_PUBLIC_MODE_EXPIRY_DELAY: 3600
+      CHHOTO_DISABLE_FRONTEND: False
+      CHHOTO_CUSTOM_SITE_TITLE: Chicken Choto
+      CHHOTO_CUSTOM_SITE_NOTICE: Chicken Shortener
+      CHHOTO_CUSTOM_LANDING_DIRECTORY: /custom/dir/location
+      CHHOTO_CACHE_CONTROL_HEADER: no-cache, private
+      CHHOTO_FRONTEND_PAGE_SIZE: 10
+      CHHOTO_SESSION_MASTER_KEY: ${CHOTO_KEY}
+      CHHOTO_EXTRA_PROTOCOLS: ftps,obsidian
+      CHHOTO_HEALTH_PORT: 1729
+      TZ: ${TZ}
+    volumes:
+      - $DATA/choto/data:/data
+    healthcheck:
+      test: wget -qO- http://127.0.0.1:1729/healthz || exit 1
+      interval: 60s
+      start_period: 10s
+      retries: 3
+      timeout: 10s
+    networks: [newt]
+    labels:
+      homepage.group: Bookmarks
+      homepage.name: Choto Link Shortener
+      homepage.icon: https://icons.chenn.dev/choto.svg
+      homepage.href: https://choto.henn.dev
+      homepage.description: Link Shortener
+      
+      pangolin.public-resources.choto.name: choto
+      pangolin.public-resources.choto.full-domain: choto.chenn.dev
+      pangolin.public-resources.choto.mode: http
+      pangolin.public-resources.choto.targets[0].method: http
+      pangolin.public-resources.choto.targets[0].port: 4567
+      pangolin.public-resources.choto.policy: member
