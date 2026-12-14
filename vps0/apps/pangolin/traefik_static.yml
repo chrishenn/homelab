@@ -77,19 +77,29 @@ entryPoints:
 
   tcp-2424:
     address: :2424/tcp
+    http:
+      aliasHeadersStrategy: delete
   tcp-2525:
     address: :2525/tcp
+    http:
+      aliasHeadersStrategy: delete
   tcp-2626:
     address: :2626/tcp
+    http:
+      aliasHeadersStrategy: delete
 
   udp-3478:
     address: :3478/udp
   tcp-7881:
     address: :7881/tcp
+    http:
+      aliasHeadersStrategy: delete
   udp-7882:
     address: :7882/udp
   tcp-7883:
     address: :7883/tcp
+    http:
+      aliasHeadersStrategy: delete
   udp-7884:
     address: :7884/udp
 
