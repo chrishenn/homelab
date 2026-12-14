@@ -16,8 +16,6 @@ services:
       NEWT_ID: ${RACK4_DOCKER_NEWT_ID}
       NEWT_SECRET: ${RACK4_DOCKER_NEWT_SECRET}
       DOCKER_SOCKET: /var/run/docker.sock
-      ACCEPT_CLIENTS: true
-      MTU: 1420
       USE_NATIVE_INTERFACE: false
       USE_NATIVE_MAIN_INTERFACE: true
     volumes:

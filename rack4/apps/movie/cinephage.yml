@@ -22,7 +22,7 @@ services:
       homepage.name: Cinephage
       homepage.icon: https://icons.chenn.dev/cinephage.svg
       homepage.href: https://cinephage.chenn.dev
-      homepage.description: Movie and TV Management
+      homepage.description: Media Manager
 
       pangolin.public-resources.cinephage.name: cinephage
       pangolin.public-resources.cinephage.full-domain: cinephage.chenn.dev

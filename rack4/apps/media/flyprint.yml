@@ -16,7 +16,7 @@ services:
     labels:
       homepage.group: General Media
       homepage.name: Flyprint
-      homepage.icon: https://icons.chenn.dev/flyprint.svg
+      homepage.icon: https://icons.chenn.dev/custom/flyprint.svg
       homepage.href: https://flyprint.chenn.dev
       homepage.description: Flight Tracker
 

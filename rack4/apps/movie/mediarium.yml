@@ -25,7 +25,7 @@ services:
       homepage.name: Mediarium
       homepage.icon: https://icons.chenn.dev/custom/mediarium.svg
       homepage.href: https://mediarium.chenn.dev
-      homepage.description: Media AIO
+      homepage.description: Media Manager
 
       pangolin.public-resources.mediarium.name: mediarium
       pangolin.public-resources.mediarium.full-domain: mediarium.chenn.dev

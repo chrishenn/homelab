@@ -22,7 +22,7 @@ services:
       homepage.name: Scryer
       homepage.icon: https://icons.chenn.dev/custom/scryer.svg
       homepage.href: https://scry.chenn.dev
-      homepage.description: Movies and TV
+      homepage.description: Media Manager
 
       pangolin.public-resources.scry.name: scry
       pangolin.public-resources.scry.full-domain: scry.chenn.dev

@@ -13,7 +13,7 @@ services:
     labels:
       homepage.group: File Servers
       homepage.name: eden
-      homepage.icon: https://icons.chenn.dev/eden.svg
+      homepage.icon: https://icons.chenn.dev/edentext.svg
       homepage.href: https://eden.chenn.dev
       homepage.description: Word Clone
 

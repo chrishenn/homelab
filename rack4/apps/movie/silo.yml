@@ -49,7 +49,7 @@ services:
       homepage.name: Silo
       homepage.icon: https://icons.chenn.dev/silo-media-server.svg
       homepage.href: https://silo.chenn.dev
-      homepage.description: Media
+      homepage.description: Media Server
 
       pangolin.public-resources.silo.name: silo
       pangolin.public-resources.silo.full-domain: silo.chenn.dev
