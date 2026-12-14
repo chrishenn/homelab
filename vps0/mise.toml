@@ -22,3 +22,10 @@ run = "uv venv create --allow-existing && uv sync"
 sources = ["./uv.lock"]
 outputs = [".venv"]
 cache = { enabled = true }
+
+[tasks.policies]
+run = '''
+pangolin-cli login
+pangolin-cli select org --org coop
+pangolin-cli apply blueprint --file $REPO/vps0/apps/pangolin/policies.yml
+'''

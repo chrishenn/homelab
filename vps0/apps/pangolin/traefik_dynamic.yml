@@ -1,8 +1,8 @@
-# breaks vaultwarden sso login, immich login
 tls:
   options:
     default:
       minVersion: VersionTLS13
+# breaks vaultwarden sso login, immich login
 #      curvePreferences:
 #        - X25519MLKEM768
 #        - SecP256r1MLKEM768
