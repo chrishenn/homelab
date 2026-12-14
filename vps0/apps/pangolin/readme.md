@@ -68,10 +68,11 @@ NOTE
 ### apply pangolin blueprint from cli
 
 ```bash
-mise use "github:fosrl/cli[rename_exe=pangolin]"
-pangolin login
-pangolin select org --org coop
-pangolin apply blueprint --file $REPO/vps0/apps/pangolin/policies.yml
+#mise use "github:fosrl/cli[rename_exe=pangolin]"
+mise use "github:fosrl/cli"
+pangolin-cli login
+pangolin-cli select org --org coop
+pangolin-cli apply blueprint --file $REPO/vps0/apps/pangolin/policies.yml
 ```
 
 ### bare-metal host newt service install: to provide pangolin ssh access

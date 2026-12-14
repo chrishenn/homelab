@@ -1,3 +1,6 @@
+# perf problems
+# https://github.com/orgs/fosrl/discussions/512
+# https://github.com/wiredoor/wiredoor
 ---
 services:
   newt:
@@ -5,11 +8,18 @@ services:
     image: fosrl/newt:latest
     container_name: newt
     restart: unless-stopped
+    cap_add: [SYS_MODULE, NET_ADMIN]
+    devices:
+      - /dev/net/tun:/dev/net/tun
     environment:
       PANGOLIN_ENDPOINT: ${VPS0_PANGOLIN_ENDPOINT}
       NEWT_ID: ${RACK4_DOCKER_NEWT_ID}
       NEWT_SECRET: ${RACK4_DOCKER_NEWT_SECRET}
       DOCKER_SOCKET: /var/run/docker.sock
+      ACCEPT_CLIENTS: true
+      MTU: 1420
+      USE_NATIVE_INTERFACE: false
+      USE_NATIVE_MAIN_INTERFACE: true
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks: [newt]
