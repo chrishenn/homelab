@@ -6,7 +6,7 @@ tls:
         - X25519MLKEM768
         - SecP256r1MLKEM768
         - SecP384r1MLKEM1024
-        
+
 tcp:
   serversTransports:
     pp-transport-v1:
