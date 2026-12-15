@@ -1,0 +1,11 @@
+# crunchy, china-based project - unclear what exactly it does.
+# Appears to serve file from multiple storage backends under one Webdav endpoint
+---
+services:
+  openlist:
+    profiles: [openlist]
+    image: openlistteam/openlist:latest@sha256:a014c4d7c9ea4960a57eb22d0541c1753d141016846e8e0f67f3547d573d4547
+    container_name: openlist
+    restart: unless-stopped
+    volumes:
+      - $DATA/openlist/data:/opt/openlist/data

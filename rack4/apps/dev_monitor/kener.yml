@@ -1,0 +1,51 @@
+# sudo chown -R 1000:1000 $DATA/kener/data
+---
+x-kener: &kener
+  profiles: [kener]
+  networks: [kener]
+  restart: unless-stopped
+
+services:
+  kener:
+    <<: *kener
+    image: rajnandan1/kener:latest-alpine
+    container_name: kener
+    environment:
+      KENER_SECRET_KEY: ${KENER_SECRET_KEY}
+      ORIGIN: https://kener.chenn.dev
+      REDIS_URL: redis://kener_redis:6379
+
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASS}
+      SMTP_SENDER: ${SMTP_USER}
+      SMTP_SECURE: 1
+    volumes:
+      - $DATA/kener/data:/app/database
+    networks: [kener, newt]
+    labels:
+      homepage.group: Monitoring
+      homepage.name: Kener
+      homepage.icon: https://icons.chenn.dev/kener.svg
+      homepage.href: https://kener.chenn.dev
+      homepage.description: Uptime Monitor
+
+      pangolin.public-resources.kener.name: kener
+      pangolin.public-resources.kener.full-domain: kener.chenn.dev
+      pangolin.public-resources.kener.mode: http
+      pangolin.public-resources.kener.targets[0].method: http
+      pangolin.public-resources.kener.targets[0].port: 3000
+      pangolin.public-resources.kener.policy: member
+
+  kener_redis:
+    <<: *kener
+    image: valkey/valkey:alpine
+    container_name: kener_redis
+    volumes:
+      - $DATA/kener/redis:/data
+    healthcheck:
+      test: valkey-cli ping
+
+networks:
+  kener:

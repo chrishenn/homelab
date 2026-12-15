@@ -14,7 +14,7 @@ services:
       CHHOTO_OIDC_CLIENT_ID: ${CHOTO_OIDC_CLIENT}
       CHHOTO_OIDC_CLIENT_SECRET: ${CHOTO_OIDC_SECRET}
       CHHOTO_OIDC_CUSTOM_CLAIM:
-      CHHOTO_OIDC_EXTRA_ORIGINS: 
+      CHHOTO_OIDC_EXTRA_ORIGINS:
       CHHOTO_API_KEY: ${CHOTO_API}
       CHHOTO_REDIRECT_METHOD: TEMPORARY
       CHHOTO_SLUG_STYLE: Pair
@@ -44,11 +44,11 @@ services:
     networks: [newt]
     labels:
       homepage.group: Bookmarks
-      homepage.name: Choto Link Shortener
+      homepage.name: Choto
       homepage.icon: https://icons.chenn.dev/choto.svg
       homepage.href: https://choto.henn.dev
       homepage.description: Link Shortener
-      
+
       pangolin.public-resources.choto.name: choto
       pangolin.public-resources.choto.full-domain: choto.chenn.dev
       pangolin.public-resources.choto.mode: http

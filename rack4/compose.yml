@@ -27,12 +27,14 @@ include:
   - apps/bookmark/choto.yml
   - apps/bookmark/linkding.yml
   - apps/bookmark/ties.yml
+  - apps/bookmark/kutt.yml
   # - apps/bookmark/shlink.yml
 
   - apps/calendar/musubi.yml
   - apps/calendar/silentsuite.yml
   - apps/calendar/calich.yml
   - apps/calendar/keeper.yml
+  - apps/calendar/calrs.yml
 
   - apps/converter/8mb.yml
   - apps/converter/convertx.yml
@@ -42,6 +44,7 @@ include:
   - apps/converter/snapotter.yml
   - apps/converter/transmute.yml
   - apps/converter/vert.yml
+  - apps/converter/imgcompress.yml
 
   - apps/dev/bytestash.yml
   - apps/dev/chartdb.yml
@@ -51,14 +54,14 @@ include:
   - apps/dev/gocron.yml
   - apps/dev/infisical.yml
   - apps/dev/ittools.yml
-  - apps/dev/pgadmin.yml
   - apps/dev/scanopy.yml
   - apps/dev/ghstat.yml
-  - apps/dev/wekan.yml
-  - apps/dev/fcaptcha.yml
   - apps/dev/n8n.yml
   # - apps/dev/netbox.yml
   # - apps/dev/kestra.yml
+
+  - apps/dev_captcha/fcaptcha.yml
+  - apps/dev_captcha/cap.yml
 
   - apps/dev_project/affine.yml
   - apps/dev_project/appflowy.yml
@@ -76,6 +79,7 @@ include:
   - apps/dev_project/wikijs.yml
   - apps/dev_project/send.yml
   - apps/dev_project/flowplan.yml
+  - apps/dev_project/oxynote.yml
   #  - apps/dev_project/fizzy.yml
   #  - apps/dev_project/plane.yml
   #  - apps/dev_project/penpot.yml
@@ -84,7 +88,6 @@ include:
   - apps/dev_slack/campfire.yml
   #  - apps/dev_slack/zulip.yml
 
-  - apps/media/owncast.yml
   - apps/discord/fluxer.yml
   #  - apps/discord/chatto.yml
   #  - apps/discord/vocechat.yml
@@ -102,6 +105,7 @@ include:
   - apps/doc_server/stash.yml
   - apps/doc_server/eden.yml
   - apps/doc_server/files.yml
+  - apps/doc_server/dufs.yml
 
   - apps/download/qbit.yml
   - apps/download/qbit_novpn.yml
@@ -138,7 +142,6 @@ include:
   - apps/job/ops.yml
   - apps/job/resume.yml
   - apps/job/littlelink.yml
-  - apps/job/calrs.yml
 
   - apps/media/archive.yml
   - apps/media/ghost.yml
@@ -148,14 +151,16 @@ include:
   - apps/media/ytp.yml
   - apps/media/orcah.yml
   - apps/media/flyprint.yml
+  - apps/media/owncast.yml
 
-  - apps/monitor/arcane.yml
-  - apps/monitor/beszel.yml
-  - apps/monitor/dockscope.yml
-  - apps/monitor/dozzle.yml
-  - apps/monitor/kuma.yml
-  - apps/monitor/peekaping.yml
-  - apps/monitor/termix.yml
+  - apps/dev_monitor/arcane.yml
+  - apps/dev_monitor/beszel.yml
+  - apps/dev_monitor/dockscope.yml
+  - apps/dev_monitor/dozzle.yml
+  - apps/dev_monitor/kuma.yml
+  - apps/dev_monitor/peekaping.yml
+  - apps/dev_monitor/termix.yml
+  - apps/dev_monitor/kener.yml
 
   - apps/movie/cinephage.yml
   - apps/movie/jellyfin.yml
@@ -211,4 +216,4 @@ include:
   - apps/tool/rally.yml
   - apps/tool/sure.yml
   - apps/tool/warden.yml
-
+  - apps/tool/kept.yml

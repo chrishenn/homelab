@@ -1,0 +1,52 @@
+---
+services:
+  kutt:
+    profiles: [kutt]
+    image: ${REGISTRY}/kutt/kutt:latest
+    build: https://github.com/thedevs-network/kutt.git
+    container_name: kutt
+    restart: unless-stopped
+    environment:
+      DB_FILENAME: /var/lib/kutt/data.sqlite
+      REDIS_ENABLED: true
+      REDIS_HOST: kutt_redis
+      REDIS_PORT: 6379
+      JWT_SECRET: ${KUTT_JWT_SECRET}
+      SITE_NAME: Chicken Kutt
+      DEFAULT_DOMAIN: kutt.chenn.dev
+      DISALLOW_REGISTRATION: true
+      DISALLOW_ANONYMOUS_LINKS: true
+      CUSTOM_DOMAIN_USE_HTTPS: true
+      OIDC_ENABLED: true
+      OIDC_ISSUER: ${OIDC}
+      OIDC_CLIENT_ID: ${KUTT_OIDC_CLIENT}
+      OIDC_CLIENT_SECRET: ${KUTT_OIDC_SECRET}
+      OIDC_BUTTON_TEXT: Pocket ID
+
+    volumes:
+      - $DATA/kutt/data:/var/lib/kutt
+      - $DATA/kutt/custom:/kutt/custom
+    networks: [kutt, newt]
+    labels:
+      homepage.group: Bookmarks
+      homepage.name: Kutt
+      homepage.icon: https://icons.chenn.dev/kutt.svg
+      homepage.href: https://kutt.henn.dev
+      homepage.description: Link Shortener
+
+      pangolin.public-resources.kutt.name: kutt
+      pangolin.public-resources.kutt.full-domain: kutt.chenn.dev
+      pangolin.public-resources.kutt.mode: http
+      pangolin.public-resources.kutt.targets[0].method: http
+      pangolin.public-resources.kutt.targets[0].port: 3000
+      pangolin.public-resources.kutt.policy: member
+
+  kutt_redis:
+    profiles: [kutt]
+    image: valkey/valkey:alpine
+    container_name: kutt_redis
+    restart: unless-stopped
+    networks: [kutt]
+
+networks:
+  kutt:

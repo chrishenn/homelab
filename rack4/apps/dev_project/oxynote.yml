@@ -1,0 +1,29 @@
+# clunky, questionable setup
+
+# sudo chown -R 65532:65532 $DATA/oxynote
+# admin@example.com/oxynote-admin-1234
+---
+services:
+  oxynote:
+    profiles: [oxynote]
+    image: ghcr.io/oxynote/oxynote:latest
+    container_name: oxynote
+    restart: unless-stopped
+    environment:
+      OXYNOTE_PUBLIC_URL: https://oxynote.chenn.dev
+    volumes:
+      - $DATA/oxynote/data:/oxynote/data
+    networks: [newt]
+    labels:
+      homepage.group: Project Management
+      homepage.name: Oxynote
+      homepage.icon: https://icons.chenn.dev/oxynote.svg
+      homepage.href: https://oxynote.chenn.dev
+      homepage.description: Documentation Wiki
+
+      pangolin.public-resources.oxynote.name: oxynote
+      pangolin.public-resources.oxynote.full-domain: oxynote.chenn.dev
+      pangolin.public-resources.oxynote.mode: http
+      pangolin.public-resources.oxynote.targets[0].method: http
+      pangolin.public-resources.oxynote.targets[0].port: 8080
+      pangolin.public-resources.oxynote.policy: member

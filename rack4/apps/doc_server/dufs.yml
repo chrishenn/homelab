@@ -1,0 +1,24 @@
+---
+services:
+  dufs:
+    profiles: [dufs]
+    image: sigoden/dufs:latest
+    container_name: dufs
+    restart: unless-stopped
+    command: /data -A
+    volumes:
+      - /mnt:/data
+    networks: [newt]
+    labels:
+      homepage.group: File Servers
+      homepage.name: Dufs
+      homepage.icon: https://icons.chenn.dev/dufs.svg
+      homepage.href: https://dufs.chenn.dev
+      homepage.description: File server
+
+      pangolin.public-resources.dufs.name: dufs
+      pangolin.public-resources.dufs.full-domain: dufs.chenn.dev
+      pangolin.public-resources.dufs.mode: http
+      pangolin.public-resources.dufs.targets[0].method: http
+      pangolin.public-resources.dufs.targets[0].port: 5000
+      pangolin.public-resources.dufs.policy: member

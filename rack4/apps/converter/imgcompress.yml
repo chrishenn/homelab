@@ -1,0 +1,29 @@
+---
+services:
+  imgcompress:
+    profiles: [imgcompress]
+    image: karimz1/imgcompress:latest
+    container_name: imgcompress
+    restart: unless-stopped
+    environment:
+      DISABLE_LOGO: true
+      MAX_UPLOAD_SIZE_MB: 40960
+      WEB_WORKERS: 8
+      DISABLE_STORAGE_MANAGEMENT: true
+      DISABLE_UPDATE_CHECK: false
+      PUBLIC_BASE_URL: https://imgcompress.chenn.dev
+      TZ: ${TZ}
+    networks: [newt]
+    labels:
+      homepage.group: File Converters
+      homepage.name: Imgcompress
+      homepage.icon: https://icons.chenn.dev/imgcompress.svg
+      homepage.href: https://imgcompress.chenn.dev
+      homepage.description: Image Processor
+
+      pangolin.public-resources.imgcompress.name: imgcompress
+      pangolin.public-resources.imgcompress.full-domain: imgcompress.chenn.dev
+      pangolin.public-resources.imgcompress.mode: http
+      pangolin.public-resources.imgcompress.targets[0].method: http
+      pangolin.public-resources.imgcompress.targets[0].port: 5000
+      pangolin.public-resources.imgcompress.policy: member

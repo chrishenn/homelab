@@ -1,0 +1,41 @@
+# Crunchy. Clunky first-time setup.
+---
+services:
+  kept:
+    profiles: [kept]
+    image: ghcr.io/ericerkz/kept:latest
+    container_name: kept
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 6767
+      SQLITE_PATH: /app/data/kept.sqlite
+      BASE_URL: https://kept.chenn.dev
+
+      KEPT_OIDC_ISSUER: ${OIDC}
+      KEPT_OIDC_CLIENT_ID: ${KEPT_OIDC_CLIENT}
+      KEPT_OIDC_CLIENT_SECRET: ${KEPT_OIDC_SECRET}
+      KEPT_OIDC_NAME: Pocket ID
+      KEPT_CORS_ORIGINS: https://kept.chenn.dev,${NEWT_SUBNET}
+      KEPT_SMTP_HOST: ${SMTP_HOST}
+      KEPT_SMTP_PORT: ${SMTP_PORT}
+      KEPT_SMTP_SECURE: 1
+      KEPT_SMTP_USER: ${SMTP_USER}
+      KEPT_SMTP_PASS: ${SMTP_PASS}
+      KEPT_SMTP_FROM: ${SMTP_USER}
+    volumes:
+      - $DATA/kept/data:/app/data
+    networks: [newt]
+    labels:
+      homepage.group: General Tools
+      homepage.name: Kept
+      homepage.icon: https://icons.chenn.dev/kept-notes.png
+      homepage.href: https://kept.chenn.dev
+      homepage.description: Notes
+
+      pangolin.public-resources.kept.name: kept
+      pangolin.public-resources.kept.full-domain: kept.chenn.dev
+      pangolin.public-resources.kept.mode: http
+      pangolin.public-resources.kept.targets[0].method: http
+      pangolin.public-resources.kept.targets[0].port: 6767
+      pangolin.public-resources.kept.policy: member

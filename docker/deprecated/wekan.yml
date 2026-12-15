@@ -1,4 +1,5 @@
-# this is uncle crunchy, super-og libre styling. Think android 4. There's a dark mode but it don't work fer NUTHIN
+# Dinosaur mode! This is uncle crunchy, super-og libre styling. Think android 4.
+# There's a dark mode but it don't work fer NUTHIN
 # sudo chown -R 999:999 $DATA/wekan/data
 ---
 services:

@@ -7,24 +7,20 @@ config_roots = ["dns", "k3s", "protonmail", "traefik", "rack3", "vps0"]
 [tools]
 "aqua:anordal/shellharden" = { version = "latest", lazy = true, lazy_bins = ["shellharden"] }
 "aqua:owenlamont/ryl" = { version = "latest", lazy = true, lazy_bins = ["ryl"] }
+"cargo:forgejo-cli" = { version = "latest", lazy = true, lazy_bins = ["forgejo-cli"] }
 "github:mongodb/kingfisher" = { version = "latest", lazy = true, lazy_bins = ["kingfisher"] }
-"npm:dclint" = { version = "latest", lazy = true, lazy_bins = ["dclint"] }
-"pipx:mypy" = { version = "latest", lazy = true, lazy_bins = ["mypy"] }
-betterleaks = { version = "latest", lazy = true }
-bun = { version = "latest", lazy = true }
-gitleaks = { version = "latest", lazy = true }
+fnox = { version = "latest", lazy = true }
+glab = { version = "latest", lazy = true }
 hk = { version = "latest", lazy = true }
 just = { version = "latest", lazy = true }
+lychee = { version = "latest", lazy = true }
 oxfmt = { version = "latest", lazy = true }
 pkl = { version = "latest", lazy = true }
-pnpm = { version = "latest", lazy = true }
 ruff = { version = "latest", lazy = true }
 shellcheck = { version = "latest", lazy = true }
 shfmt = { version = "latest", lazy = true }
 ty = { version = "latest", lazy = true }
 uv = { version = "latest", lazy = true }
-node = { version = "latest", lazy = true }
-lychee = "latest"
 
 [env]
 REPO = "{{ config_root | absolute }}"
