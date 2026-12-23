@@ -9,12 +9,12 @@ config_roots = ["dns", "k3s", "protonmail", "traefik", "rack3", "vps0"]
 "aqua:owenlamont/ryl" = { version = "latest", lazy = true, lazy_bins = ["ryl"] }
 "cargo:forgejo-cli" = { version = "latest", lazy = true, lazy_bins = ["forgejo-cli"] }
 "github:mongodb/kingfisher" = { version = "latest", lazy = true, lazy_bins = ["kingfisher"] }
+"github:oxc-project/oxc" = { version = "latest", version_prefix = "oxfmt" }
 fnox = { version = "latest", lazy = true }
 glab = { version = "latest", lazy = true }
 hk = { version = "latest", lazy = true }
 just = { version = "latest", lazy = true }
 lychee = { version = "latest", lazy = true }
-oxfmt = { version = "latest", lazy = true }
 pkl = { version = "latest", lazy = true }
 ruff = { version = "latest", lazy = true }
 shellcheck = { version = "latest", lazy = true }
