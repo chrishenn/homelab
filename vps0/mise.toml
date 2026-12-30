@@ -5,7 +5,7 @@
 "packslip:github.com/jdx/fnox" = { version = "latest", variant = "lite", workflow = "release.yml" }
 pulumi = { version = "latest", lazy = true }
 uv = { version = "latest", lazy = true }
-"github:fosrl/cli" = { version = "latest", lazy = true }
+"github:fosrl/cli" = { version = "latest", lazy = true, lazy_bins = ["pangolin-cli"] }
 
 [env]
 DOCKER_HOST = "ssh://chris@chenn.dev:2200"
