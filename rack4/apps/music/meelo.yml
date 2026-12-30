@@ -19,7 +19,7 @@ configs:
       		"useExternalProviderGenres": true
       	},
       	"providers": {
-      		"musicbrainz": {},
+      		"musicbrainz": {}
       	},
       	"compilations": {
       		"useID3CompTag": true,
