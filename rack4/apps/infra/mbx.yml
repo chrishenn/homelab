@@ -45,10 +45,11 @@ services:
     volumes:
       - $DATA/mbx/db:/var/lib/postgresql
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U mbx_cache']
-      interval: 2s
-      timeout: 2s
-      retries: 20
+      test: pg_isready -q -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
 
   mbx-s3:
     <<: *mbx

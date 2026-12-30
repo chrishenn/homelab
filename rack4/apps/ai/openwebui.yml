@@ -38,7 +38,6 @@ services:
       ENABLE_OAUTH_SIGNUP: true
       ENABLE_LOGIN_FORM: true
       ENABLE_PASSWORD_AUTH: true
-
     healthcheck:
       test: [CMD, curl, -ILfSs, http://localhost:8080]
     networks: [newt, ollama]

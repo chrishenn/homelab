@@ -53,7 +53,7 @@ services:
       - $DATA/orcah/media:/media/videos:ro
       - $DATA/orcah/data:/app/data
     healthcheck:
-      test: ['CMD', 'curl', '-f', 'http://localhost:3745']
+      test: curl -f http://localhost:3745
       interval: 10s
       timeout: 5s
       retries: 30

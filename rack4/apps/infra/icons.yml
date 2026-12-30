@@ -21,7 +21,7 @@ services:
       - $DATA/icons/ico:/app/icons/ico:ro
       - $DATA/icons/custom:/app/icons/custom:ro
     healthcheck:
-      test: ['CMD', '/server', '-healthcheck']
+      test: [CMD, /server, -healthcheck]
       interval: 30s
       timeout: 5s
       retries: 3

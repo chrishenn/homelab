@@ -159,7 +159,7 @@ services:
     volumes:
       - $DATA/silentsuite/data:/data
     healthcheck:
-      test: ['CMD-SHELL', 'python -c "import http.client,sys; c=http.client.HTTPConnection(''localhost'',3735,timeout=5); c.request(''GET'',''/''); sys.exit(0 if c.getresponse().status<500 else 1)"']
+      test: [CMD-SHELL, 'python -c "import http.client,sys; c=http.client.HTTPConnection(''localhost'',3735,timeout=5); c.request(''GET'',''/''); sys.exit(0 if c.getresponse().status<500 else 1)"']
       interval: 30s
       timeout: 10s
       retries: 3
