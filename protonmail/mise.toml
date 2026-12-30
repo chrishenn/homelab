@@ -2,7 +2,7 @@
 python.uv_venv_auto = "create|source"
 
 [tools]
-fnox = "latest"
+"packslip:github.com/jdx/fnox" = { version = "latest", variant = "lite", workflow = "release.yml" }
 pulumi = "latest"
 ty = "latest"
 uv = "latest"

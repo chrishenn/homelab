@@ -10,7 +10,7 @@ config_roots = ["dns", "k3s", "protonmail", "traefik", "rack3", "vps0"]
 "cargo:forgejo-cli" = { version = "latest", lazy = true, lazy_bins = ["forgejo-cli"] }
 "github:mongodb/kingfisher" = { version = "latest", lazy = true, lazy_bins = ["kingfisher"] }
 "github:oxc-project/oxc" = { version = "latest", version_prefix = "oxfmt_v", lazy = true, lazy_bins = ["oxfmt"] }
-fnox = { version = "latest", lazy = true }
+"packslip:github.com/jdx/fnox" = { version = "latest", variant = "lite", workflow = "release.yml" }
 glab = { version = "latest", lazy = true }
 hk = { version = "latest", lazy = true }
 just = { version = "latest", lazy = true }
