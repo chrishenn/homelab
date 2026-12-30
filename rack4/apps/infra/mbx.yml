@@ -11,7 +11,7 @@ services:
   mbx:
     <<: *mbx
     build: https://github.com/jdx/mr-boxington-cache.git
-    image: ${REGISTRY}/mbx:latest
+    image: ${REGISTRY}/mbx/mbx:latest
     container_name: mbx
     environment:
       MBX_CACHE_STORAGE: s3

@@ -4,7 +4,7 @@
 services:
   campfire:
     profiles: [campfire]
-    image: ${REGISTRY}/campfire:latest
+    image: ${REGISTRY}/campfire/campfire:latest
     build: https://github.com/basecamp/once-campfire-rust.git
     container_name: campfire
     restart: unless-stopped

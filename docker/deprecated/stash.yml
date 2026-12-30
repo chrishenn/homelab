@@ -1,6 +1,11 @@
-# Very amateurish. Wouldn't trust it further than I can chuck it
+# update: no this is way too incompetant to consider using. slop city
+
+# Very amateurish. Wouldn't trust it further than I can chuck it. Bad name, also.
 # We previously had a database_url, and now we've regressed back to individual vars for each part? Very sloppish!!
 # compose formatting is odd and amateurish. Why are we doing standalone containers to migrate the db? FFS guys (fixed)
+# but the bootup sequence is totally broken. Doesn't retry connection to db, and then on bounce it won't apply migrations
+# Even in baby's first application I would expect network retry with backoff, and appropriate db metadata enforcement at boot
+# oh no. did they hardcode the db username? no? but they are somehow failing to migrate the db
 # env vars don't match between compose and documentation. why
 # SSO is only half implemented, and in the doc - the rest should ship in the next release? odd
 # apps don't have custom auth headers
@@ -10,8 +15,8 @@ x-stash_env: &stash_env
   UPLOAD_LOCATION: /data/files
   UPLOAD_STAGING_RETENTION_HOURS: 2
 
-  DATABASE_URL: postgresql://stash:stash@stash_db/stash
-  DB_USERNAME: stash
+  DATABASE_URL: postgresql://postgres:stash@stash_db/stash
+  DB_USERNAME: postgres
   DB_PASSWORD: stash
   DB_DATABASE_NAME: stash
 
@@ -20,9 +25,14 @@ x-stash: &stash
   networks: [stash]
   restart: unless-stopped
 
+x-stash_dep: &stash_dep
+  depends_on:
+    stash_db:
+      condition: service_healthy
+
 services:
   stash:
-    <<: *stash
+    <<: [*stash, *stash_dep]
     image: ghcr.io/itsmeares/staaash:latest
     container_name: stash
     command: node dist/server/main.mjs
@@ -42,7 +52,7 @@ services:
     volumes:
       - $DATA/stash/data:/data/files
     healthcheck:
-      test: ["CMD","wget","-q","--spider","http://127.0.0.1:2113/api/health/live"]
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:2113/api/health/live']
       interval: 5s
       timeout: 5s
       retries: 5
@@ -62,7 +72,7 @@ services:
       pangolin.public-resources.stash.policy: us
 
   stash_worker:
-    <<: *stash
+    <<: [*stash, *stash_dep]
     image: ghcr.io/itsmeares/staaash:latest
     container_name: stash_worker
     command: node /worker/dist/index.js
@@ -76,7 +86,7 @@ services:
     image: postgres:18-alpine
     container_name: stash_db
     environment:
-      POSTGRES_USER: stash
+      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: stash
       POSTGRES_DB: stash
     volumes:

@@ -2,7 +2,7 @@
 services:
   openresume:
     profiles: [openresume]
-    image: ${REGISTRY}/openresume:latest
+    image: ${REGISTRY}/openresume/openresume:latest
     build: https://github.com/xitanggg/open-resume.git
     container_name: openresume
     restart: unless-stopped

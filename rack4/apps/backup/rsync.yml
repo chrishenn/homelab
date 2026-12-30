@@ -2,7 +2,7 @@
 services:
   rsync:
     profiles: [rsync]
-    image: ${REGISTRY}/rsync:latest
+    image: ${REGISTRY}/rsync/rsync:latest
     build: ./rsync
     container_name: rsync
     restart: unless-stopped

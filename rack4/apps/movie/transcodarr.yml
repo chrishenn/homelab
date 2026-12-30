@@ -3,7 +3,7 @@ services:
   transcodarr:
     profiles: [transcodarr]
     build: https://github.com/reedylab/transcodarr.git
-    image: ${REGISTRY}/transcodarr:latest
+    image: ${REGISTRY}/transcodarr/transcodarr:latest
     container_name: transcodarr
     restart: unless-stopped
     deploy:

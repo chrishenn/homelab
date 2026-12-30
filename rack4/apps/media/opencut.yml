@@ -1,3 +1,4 @@
+# abandonware
 ---
 x-opencut_env: &opencut_env
   NODE_ENV: production
@@ -16,7 +17,7 @@ x-opencut_env: &opencut_env
 services:
   opencut:
     profiles: [opencut]
-    image: ${REGISTRY}/opencut:latest
+    image: ${REGISTRY}/opencut/opencut:latest
     container_name: opencut
     build:
       context: https://github.com/OpenCut-app/OpenCut.git#v0.3.0

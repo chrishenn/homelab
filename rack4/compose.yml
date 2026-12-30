@@ -50,13 +50,13 @@ include:
   - apps/dev/chartdb.yml
   - apps/dev/cyberchef.yml
   - apps/dev/dagu.yml
-  - apps/dev/excal.yml
   - apps/dev/gocron.yml
   - apps/dev/infisical.yml
   - apps/dev/ittools.yml
   - apps/dev/scanopy.yml
   - apps/dev/ghstat.yml
   - apps/dev/n8n.yml
+  - apps/dev/draw.yml
   # - apps/dev/netbox.yml
   # - apps/dev/kestra.yml
 
@@ -102,7 +102,6 @@ include:
   - apps/doc_server/zipline.yml
   - apps/doc_server/guardou.yml
   - apps/doc_server/eigenshare.yml
-  - apps/doc_server/stash.yml
   - apps/doc_server/eden.yml
   - apps/doc_server/files.yml
   - apps/doc_server/dufs.yml
@@ -175,7 +174,6 @@ include:
   - apps/music/dneedle.yml
   - apps/music/lidarr.yml
   - apps/music/mdrm.yml
-  - apps/music/meelo.yml
   - apps/music/navidrome.yml
   - apps/music/tocata.yml
   - apps/music/juuz.yml

@@ -1,0 +1,75 @@
+# sudo chown -R 1001:1001 $DATA/draw
+---
+x-draw: &draw
+  profiles: [draw]
+  networks: [draw]
+  restart: unless-stopped
+
+services:
+  draw:
+    <<: *draw
+    image: zimengxiong/excalidash-frontend:latest
+    container_name: draw
+    environment:
+      UPLOAD_MAX_MB: 100
+      FILE_UPLOAD_MAX_MB: 100
+      CLIENT_MAX_BODY_SIZE:
+      BACKEND_URL: draw_backend:8000
+    healthcheck:
+      test: wget -q --spider http://127.0.0.1:8080
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [draw, newt]
+    labels:
+      homepage.group: Development Tools
+      homepage.name: Excalidraw
+      homepage.icon: https://icons.chenn.dev/excalidraw.svg
+      homepage.href: https://draw.chenn.dev
+      homepage.description: Diagrams
+
+      pangolin.public-resources.draw.name: draw
+      pangolin.public-resources.draw.full-domain: draw.chenn.dev
+      pangolin.public-resources.draw.mode: http
+      pangolin.public-resources.draw.targets[0].method: http
+      pangolin.public-resources.draw.targets[0].port: 8080
+      pangolin.public-resources.draw.policy: member
+
+  draw_backend:
+    <<: *draw
+    image: zimengxiong/excalidash-backend:latest
+    container_name: draw_backend
+    init: true
+    environment:
+      FRONTEND_URL: https://draw.chenn.dev
+      DATABASE_PROVIDER: sqlite
+      DATABASE_URL: file:/app/prisma/dev.db
+      PORT: 8000
+      NODE_ENV: production
+      AUTH_MODE: oidc_enforced
+      UPLOAD_MAX_MB: 100
+      IMPORT_MAX_TOTAL_MB: 512
+      FILE_UPLOAD_MAX_MB: 100
+      TRUST_PROXY: false
+
+      OIDC_PROVIDER_NAME: Pocket ID
+      OIDC_ISSUER_URL: $OIDC
+      OIDC_CLIENT_ID: $DRAW_OIDC_CLIENT
+      OIDC_CLIENT_SECRET: $DRAW_OIDC_SECRET
+      OIDC_REDIRECT_URI: https://draw.chenn.dev/api/auth/oidc/callback
+
+      # - BACKUP_SCHEDULE=0 0 4 * * *
+      # - BACKUP_DIR=/app/backups
+      # - BACKUP_RETENTION_DAYS=14
+    volumes:
+      - $DATA/draw/backend:/app/prisma
+      # - backup-data:/app/backups
+    healthcheck:
+      test: |
+        node -e "require('http').get('http://127.0.0.1:8000/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  draw:
