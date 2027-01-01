@@ -36,7 +36,6 @@ services:
       SMTP_USER: $SMTP_USER
       SMTP_PASSWORD: $SMTP_PASS
       SMTP_USE_SSL: 'TRUE'
-
     volumes:
       - $DATA/pdfding/data:/home/nonroot/pdfding/media
     networks: [pdfding, newt]

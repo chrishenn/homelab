@@ -31,7 +31,7 @@ services:
       homepage.group: Bookmarks
       homepage.name: Kutt
       homepage.icon: https://icons.chenn.dev/kutt.svg
-      homepage.href: https://kutt.henn.dev
+      homepage.href: https://kutt.chenn.dev
       homepage.description: Link Shortener
 
       pangolin.public-resources.kutt.name: kutt

@@ -2,6 +2,7 @@
 # feels like abandonware.
 # The networking setup either doesn't work or isn't documented.
 # UI is broken on firefox.
+# login: https://colanode.chenn.dev/config
 configs:
   colanode:
     content: |

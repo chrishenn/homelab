@@ -8,53 +8,81 @@
 configs:
   musubi:
     content: |
-      :80 {
-          encode zstd gzip
-          header {
-              Content-Security-Policy "frame-ancestors 'none'"
-              Referrer-Policy "no-referrer"
-              X-Content-Type-Options "nosniff"
-              X-Frame-Options "DENY"
-          }
-          @stream path /api/stream
-          handle @stream {
-              reverse_proxy {env.API_UPSTREAM} {
-                  flush_interval -1
-                  transport http {
-                      read_timeout 0
-                  }
-              }
-          }
-          handle /api/* {
-              reverse_proxy {env.API_UPSTREAM}
-          }
-          handle /reset-password {
-              reverse_proxy {env.API_UPSTREAM}
-          }
-          handle /delete-account {
-              reverse_proxy {env.API_UPSTREAM}
-          }
-          handle /email-verified {
-              reverse_proxy {env.API_UPSTREAM}
-          }
-          handle /.well-known/apple-app-site-association {
-              reverse_proxy {env.API_UPSTREAM}
-          }
-          @webclient path /app /app/* /login /login/ /invite/* /healthz /healthz/ /favicon.svg /assets/* /_serverFn/*
-          handle @webclient {
-              reverse_proxy {env.WEB_UPSTREAM}
-          }
-          handle {
-              reverse_proxy {env.MARKETING_UPSTREAM}
-          }
+      {
+        servers {
+            trusted_proxies static private_ranges
+            trusted_proxies_strict
+        }
       }
+
+      :80 {
+        encode zstd gzip
+        header {
+            Content-Security-Policy "frame-ancestors 'none'"
+            Referrer-Policy "no-referrer"
+            X-Content-Type-Options "nosniff"
+            X-Frame-Options "DENY"
+        }
+        @stream path /api/stream
+        handle @stream {
+            header X-Robots-Tag "noindex, nofollow"
+            reverse_proxy {env.API_UPSTREAM} {
+                flush_interval -1
+                transport http {
+                    read_timeout 0
+                }
+            }
+        }
+        handle /api/* {
+            header X-Robots-Tag "noindex, nofollow"
+            reverse_proxy {env.API_UPSTREAM}
+        }
+        handle /reset-password {
+            header X-Robots-Tag "noindex, nofollow"
+            reverse_proxy {env.API_UPSTREAM}
+        }
+        handle /delete-account {
+            header X-Robots-Tag "noindex, nofollow"
+            reverse_proxy {env.API_UPSTREAM}
+        }
+        handle /email-verified {
+            header X-Robots-Tag "noindex, nofollow"
+            reverse_proxy {env.API_UPSTREAM}
+        }
+        handle /.well-known/apple-app-site-association {
+            reverse_proxy {env.API_UPSTREAM}
+        }
+        handle /.well-known/assetlinks.json {
+            reverse_proxy {env.API_UPSTREAM}
+        }
+        handle /app/sw.js {
+            header X-Robots-Tag "noindex, nofollow"
+            reverse_proxy {env.WEB_UPSTREAM} {
+                header_down Cache-Control "no-store, no-cache, must-revalidate"
+                header_down CDN-Cache-Control "no-store"
+                header_down Cloudflare-CDN-Cache-Control "no-store"
+            }
+        }
+        @webclient path /app /app/* /login /login/ /invite/* /healthz /healthz/ /favicon.svg /assets/* /_serverFn/*
+        handle @webclient {
+            reverse_proxy {env.WEB_UPSTREAM}
+            header X-Robots-Tag "noindex, nofollow"
+        }
+        handle {
+            reverse_proxy {env.MARKETING_UPSTREAM}
+        }
+      }
+
+x-musubi: &musubi
+  profiles: [musubi]
+  networks: [musubi]
+  restart: unless-stopped
 
 services:
   musubi_caddy:
-    profiles: [musubi]
+    <<: *musubi
     image: caddy:alpine
-    container_name: musubi
-    restart: unless-stopped
+    container_name: musubi_caddy
     configs:
       - source: musubi
         target: /etc/caddy/Caddyfile
@@ -85,23 +113,21 @@ services:
       pangolin.public-resources.musubi.rules[0].value: /api/*
 
   musubi:
-    profiles: [musubi]
+    <<: *musubi
     image: frgtndev/musubi-web:latest
-    container_name: musubi_web
-    restart: unless-stopped
+    container_name: musubi
     environment:
       PORT: 3000
-    networks: [musubi]
 
   musubi_api:
-    profiles: [musubi]
+    <<: *musubi
     image: frgtndev/musubi:latest
     container_name: musubi_api
-    restart: unless-stopped
     environment:
       ENVIRONMENT: prod
       MEDIA_DIR: /app/data/media
       LOG_LEVEL: info
+      MUSUBI_TELEMETRY: off
 
       BETTER_AUTH_URL: https://musubi.chenn.dev
       BETTER_AUTH_SECRET: ${MUSUBI_BETTER_AUTH_SECRET}
@@ -119,13 +145,11 @@ services:
       FROM_EMAIL: ${SMTP_USER}
     volumes:
       - $DATA/musubi/media:/app/data/media
-    networks: [musubi]
 
   musubi_db:
-    profiles: [musubi]
+    <<: *musubi
     image: postgres:18-alpine
     container_name: musubi_db
-    restart: unless-stopped
     environment:
       POSTGRES_USER: musubi
       POSTGRES_PASSWORD: musubi
@@ -137,7 +161,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-    networks: [musubi]
 
 networks:
   musubi:

@@ -46,7 +46,7 @@ services:
       homepage.group: Bookmarks
       homepage.name: Choto
       homepage.icon: https://icons.chenn.dev/choto.svg
-      homepage.href: https://choto.henn.dev
+      homepage.href: https://choto.chenn.dev
       homepage.description: Link Shortener
 
       pangolin.public-resources.choto.name: choto

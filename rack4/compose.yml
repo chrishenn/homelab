@@ -57,6 +57,7 @@ include:
   - apps/dev/ghstat.yml
   - apps/dev/n8n.yml
   - apps/dev/draw.yml
+  - apps/dev/dumb.yml
   # - apps/dev/netbox.yml
   # - apps/dev/kestra.yml
 
@@ -80,6 +81,7 @@ include:
   - apps/dev_project/send.yml
   - apps/dev_project/flowplan.yml
   - apps/dev_project/oxynote.yml
+  - apps/dev_project/docmost.yml
   #  - apps/dev_project/fizzy.yml
   #  - apps/dev_project/plane.yml
   #  - apps/dev_project/penpot.yml
@@ -90,9 +92,7 @@ include:
 
   - apps/discord/fluxer.yml
   #  - apps/discord/chatto.yml
-  #  - apps/discord/vocechat.yml
 
-  - apps/doc_server/docmost.yml
   - apps/doc_server/hoodik.yml
   - apps/doc_server/oxicloud.yml
   - apps/doc_server/paperless.yml
@@ -108,7 +108,6 @@ include:
 
   - apps/download/qbit.yml
   - apps/download/qbit_novpn.yml
-  - apps/download/sab.yml
   - apps/download/byparr.yml
   - apps/download/qui.yml
 
@@ -134,8 +133,6 @@ include:
   - apps/infra/technitium.yml
   - apps/infra/icons.yml
   - apps/infra/mbx.yml
-  #  - apps/infra/netdata.yml
-  #  - apps/infra/watchtower.yml
 
   - apps/job/openresume.yml
   - apps/job/ops.yml
@@ -144,13 +141,13 @@ include:
 
   - apps/media/archive.yml
   - apps/media/ghost.yml
-  - apps/media/metube.yml
   - apps/media/minuspod.yml
   - apps/media/opencut.yml
   - apps/media/ytp.yml
   - apps/media/orcah.yml
   - apps/media/flyprint.yml
   - apps/media/owncast.yml
+  - apps/media/airtrail.yml
 
   - apps/dev_monitor/arcane.yml
   - apps/dev_monitor/beszel.yml
@@ -161,7 +158,6 @@ include:
   - apps/dev_monitor/termix.yml
   - apps/dev_monitor/kener.yml
 
-  - apps/movie/cinephage.yml
   - apps/movie/jellyfin.yml
   - apps/movie/muxarr.yml
   - apps/movie/transcodarr.yml
@@ -194,9 +190,7 @@ include:
   - apps/photo/immich.yml
   - apps/photo/moocup.yml
 
-  - apps/registry/aptcache.yml
   - apps/registry/forgejo.yml
-  - apps/registry/mirrors.yml
   - apps/registry/zot.yml
   #  - apps/registry/gitlab.yml
   - apps/registry/onedev.yml
@@ -205,8 +199,6 @@ include:
   - apps/search/searx.yml
   - apps/search/nogon.yml
 
-  - apps/tool/airtrail.yml
-  - apps/tool/dumb.yml
   - apps/tool/fileflow.yml
 
   - apps/tool/openspeedtest.yml

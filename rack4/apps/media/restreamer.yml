@@ -45,6 +45,5 @@ services:
     image: datarhei/restreamer:cuda-latest
     container_name: restreamer
     restart: unless-stopped
-
     volumes:
       - $DATA/restreamer/data:/data

@@ -7,7 +7,6 @@ services:
     restart: unless-stopped
     environment:
       SCRYER_PUBLIC_URL: https://scry.chenn.dev
-      SCRYER_ADMIN_USERNAME: $USER
       SCRYER_ADMIN_PASSWORD: $PASS
       SCRYER_AUTH_ENABLED: true
       SCRYER_RATE_LIMIT_TRUSTED_PROXY_IPS: $NEWT_SUBNET,$TRAEFIK_SUBNET
@@ -16,7 +15,7 @@ services:
       - $DATA/scry/config:/config
       - $DATA/qbit/downloads:/qbit/downloads
       - $MEDIA:/media_library
-    networks: [newt, scry, qbit, byparr]
+    networks: [scry, newt, qbit, byparr, silo]
     labels:
       homepage.group: Movies and TV
       homepage.name: Scryer
@@ -44,7 +43,7 @@ services:
     volumes:
       - $DATA/scry/data:/data
       - $DATA/scry/weaver:/config
-    networks: [newt, scry]
+    networks: [scry, newt]
     labels:
       homepage.group: Movies and TV
       homepage.name: Weaver
